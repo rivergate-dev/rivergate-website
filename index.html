@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#fbfcf6" />
   <meta name="description"
     content="Open-source, self-hosted secrets management with built-in observability." />
-  <meta property="og:title" content="Rivergate — secrets with clear boundaries" />
+  <meta property="og:title" content="Rivergate — guard every secret, trace every read" />
   <meta property="og:description" content="Open-source, self-hosted secrets management with built-in observability." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rivergate.dev/" />
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://rivergate.dev/" />
-  <title>Rivergate — secrets with clear boundaries</title>
+  <title>Rivergate — guard every secret, trace every read</title>
   <link rel="icon" type="image/svg+xml" href="rivergate-icon.svg" />
   <script src="theme.js"></script>
   <link rel="stylesheet" href="theme.css" />
@@ -46,10 +46,10 @@
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"><i class="blob blob-a"></i><i class="blob blob-b"></i><i class="blob blob-c"></i></div>
+      <div class="sparkles" aria-hidden="true"><i style="left:32%;--s:5px;--t:10s;--dl:-11s;--x:-10px"></i><i style="left:63%;--s:4px;--t:10s;--dl:-1s;--x:-58px"></i><i style="left:53%;--s:7px;--t:13s;--dl:-12s;--x:37px"></i><i style="left:9%;--s:4px;--t:17s;--dl:-8s;--x:-14px"></i><i style="left:37%;--s:4px;--t:10s;--dl:-4s;--x:-33px"></i><i style="left:5%;--s:5px;--t:13s;--dl:-3s;--x:-39px"></i><i style="left:41%;--s:5px;--t:14s;--dl:-1s;--x:48px"></i><i style="left:79%;--s:5px;--t:15s;--dl:-8s;--x:-29px"></i><i style="left:24%;--s:4px;--t:16s;--dl:-4s;--x:-49px"></i><i style="left:72%;--s:5px;--t:9s;--dl:-14s;--x:-23px"></i><i style="left:75%;--s:5px;--t:17s;--dl:-3s;--x:-8px"></i><i style="left:56%;--s:7px;--t:13s;--dl:-6s;--x:-3px"></i><i style="left:22%;--s:4px;--t:13s;--dl:-4s;--x:44px"></i><i style="left:7%;--s:3px;--t:9s;--dl:-7s;--x:20px"></i><i style="left:37%;--s:7px;--t:17s;--dl:-10s;--x:0px"></i><i style="left:91%;--s:5px;--t:11s;--dl:-10s;--x:-35px"></i><i style="left:10%;--s:6px;--t:12s;--dl:-10s;--x:20px"></i><i style="left:58%;--s:5px;--t:11s;--dl:-5s;--x:-5px"></i><i style="left:97%;--s:7px;--t:14s;--dl:-10s;--x:11px"></i><i style="left:27%;--s:5px;--t:10s;--dl:-13s;--x:-53px"></i><i style="left:92%;--s:4px;--t:13s;--dl:-12s;--x:14px"></i><i style="left:80%;--s:4px;--t:10s;--dl:-5s;--x:59px"></i></div>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> Open source</p>
-        <h1 id="hero-title"><span class="ln"><span>Secrets with</span></span><span class="ln"><span class="grad">clear boundaries.</span></span></h1>
-        <p class="hero-lede">Tenant-scoped secrets, audited reads, and built-in observability — in your own infrastructure.</p>
+        <h1 id="hero-title"><span class="ln"><span>Guard every secret.</span></span><span class="ln"><span class="grad">Trace every read.</span></span></h1>
+        <p class="hero-lede">Encrypted storage, tenant isolation and a tamper-evident audit trail, with the observability to run it all on your own infrastructure.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="https://docs.rivergate.dev/quickstart.html"><span class="btn-label"><span>Run it locally</span><em aria-hidden="true">Run it locally</em></span><span class="btn-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           <a class="button button-quiet" href="https://github.com/rivergate-dev/rivergate"><span class="btn-label"><span>View on GitHub</span><em aria-hidden="true">View on GitHub</em></span><span class="btn-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
@@ -115,7 +115,7 @@
     <section class="module section-wrap" id="anubis" aria-labelledby="anubis-title">
       <div class="module-copy reveal">
         <p class="module-tag tag-anubis">ANUBIS · Secrets &amp; key management</p>
-        <h2 id="anubis-title">Encrypt every value.<br /><span>Gate every read.</span></h2>
+        <h2 class="split" id="anubis-title"><span class="ln2"><em>Encrypt every value.</em></span><span class="ln2"><span class="acc">Gate every read.</span></span></h2>
         <p>Encrypted before it reaches PostgreSQL. Returned only after the read is audited.</p>
         <ul class="ticks">
           <li><b>Envelope encryption</b> AES-256-GCM with a per-tenant key hierarchy.</li>
@@ -159,7 +159,7 @@
       </div>
       <div class="module-copy reveal">
         <p class="module-tag tag-thoth">THOTH · Observability</p>
-        <h2 id="thoth-title">See what the platform<br /><span>is doing.</span></h2>
+        <h2 class="split" id="thoth-title"><span class="ln2"><em>See what the platform</em></span><span class="ln2"><span class="acc">is doing.</span></span></h2>
         <p>Operational visibility, kept separate from the security audit log. Works with Prometheus and OpenTelemetry; neither is required.</p>
         <ul class="ticks ticks-violet">
           <li><b>API and worker</b> Requests, latency, job runs and failures.</li>
@@ -174,7 +174,7 @@
     <section class="deliver section-wrap" id="deliver" aria-labelledby="deliver-title">
       <div class="section-head reveal">
         <p class="eyebrow">Integrations</p>
-        <h2 id="deliver-title">Deliver to people,<br /><span>pipelines and pods.</span></h2>
+        <h2 class="split" id="deliver-title"><span class="ln2"><em>Deliver to people,</em></span><span class="ln2"><span class="acc">pipelines and pods.</span></span></h2>
       </div>
       <div class="deliver-grid">
         <a class="tile reveal" href="https://docs.rivergate.dev/api.html"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span class="tile-k">REST API</span>
@@ -233,15 +233,15 @@ spec:
       var els = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window) || reduce) {
         els.forEach(function (e) { e.classList.add('in'); });
-        document.querySelectorAll('.keychain,.signals,.strip').forEach(function (e) { e.classList.add('in'); });
+        document.querySelectorAll('.keychain,.signals,.strip,.run').forEach(function (e) { e.classList.add('in'); });
       } else {
         document.documentElement.classList.add('js');
         var io = new IntersectionObserver(function (items) {
           items.forEach(function (i) { if (i.isIntersecting) { i.target.classList.add('in'); io.unobserve(i.target); } });
         }, { threshold: .15 });
         els.forEach(function (e) { io.observe(e); });
-        document.querySelectorAll('.keychain,.signals,.strip').forEach(function (e) { io.observe(e); });
-        setTimeout(function () { document.querySelectorAll('.reveal,.keychain,.signals,.strip').forEach(function (e) { e.classList.add('in'); }); }, 6000);
+        document.querySelectorAll('.keychain,.signals,.strip,.run').forEach(function (e) { io.observe(e); });
+        setTimeout(function () { document.querySelectorAll('.reveal,.keychain,.signals,.strip,.run').forEach(function (e) { e.classList.add('in'); }); }, 6000);
       }
 
       // tile spotlight
@@ -257,6 +257,38 @@ spec:
       var dock = document.querySelector('.dock');
       var onScroll = function () { dock.classList.toggle('show', scrollY > 640); };
       addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+
+      // 3D tilt on panels and tiles
+      if (!reduce && matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.tile').forEach(function (t) {
+          t.classList.add('tilt');
+          t.addEventListener('pointermove', function (e) {
+            var r = t.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+            t.style.transform = 'perspective(900px) rotateX(' + (-py * 6) + 'deg) rotateY(' + (px * 8) + 'deg) translateY(-4px)';
+          });
+          t.addEventListener('pointerleave', function () { t.style.transform = ''; });
+        });
+        // gate follows the pointer
+        var hero = document.querySelector('.hero'), gate = document.querySelector('.gate svg');
+        hero.addEventListener('pointermove', function (e) {
+          var r = hero.getBoundingClientRect();
+          gate.style.setProperty('--rx', (((e.clientX - r.left) / r.width - .5) * 14) + 'deg');
+          gate.style.setProperty('--ry', ((-((e.clientY - r.top) / r.height - .5)) * 10) + 'deg');
+        });
+        hero.addEventListener('pointerleave', function () { gate.style.setProperty('--rx', '0deg'); gate.style.setProperty('--ry', '0deg'); });
+        // blob parallax on scroll
+        var blobs = document.querySelectorAll('.blob');
+        addEventListener('scroll', function () { var y = scrollY; blobs.forEach(function (b, i) { b.style.translate = '0 ' + (y * (.12 + i * .08)) + 'px'; }); }, { passive: true });
+      }
+      // click ripple
+      document.querySelectorAll('.button').forEach(function (b) {
+        b.addEventListener('pointerdown', function (e) {
+          var r = b.getBoundingClientRect(), d = document.createElement('i');
+          d.className = 'ripple'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
+          b.appendChild(d); setTimeout(function () { d.remove(); }, 700);
+        });
+      });
 
       if (reduce) { var svg = document.querySelector('.gate svg'); if (svg && svg.pauseAnimations) svg.pauseAnimations(); return; }
 
