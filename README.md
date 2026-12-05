@@ -19,3 +19,25 @@ Serve this directory with any static HTTP server (pages use root-absolute paths 
 - `rivergate-icon.svg`, `rivergate-lockup.svg` (for dark theme) and `rivergate-lockup-light.svg` (for light theme): icon and full logo.
 - `docs/search.js`: local documentation search; it sends no queries to a remote service. Add a page to its `docs` list when you add a guide.
 - `robots.txt` and `sitemap.xml`: crawler hints and public page index.
+
+## Deployment
+
+One repo, two sites:
+
+| Site | Domain | Site root |
+| --- | --- | --- |
+| Home | `rivergate.dev` | repo root, **excluding** `docs/` |
+| Docs | `docs.rivergate.dev` | `docs/` |
+
+- `docs/` is self-contained. `theme.css`, `theme.js` and the `rivergate-*.svg` files exist in both the root and `docs/`; keep the copies in sync when you change one.
+- Cross-site links use absolute production URLs, so they will not navigate between the two sites in a local preview.
+- Each site has its own `sitemap.xml`, `robots.txt` and `404.html`.
+- The theme choice is shared across both subdomains through a `rg-theme` cookie on `.rivergate.dev`.
+- If the home host publishes the whole repo, `docs/` will also appear at `rivergate.dev/docs/`. Exclude it from the home deploy or redirect it to `docs.rivergate.dev`.
+
+## Local preview
+
+```sh
+python3 -m http.server 8000            # home:  http://localhost:8000
+python3 -m http.server 8001 -d docs    # docs:  http://localhost:8001
+```
