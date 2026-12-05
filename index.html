@@ -45,8 +45,7 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"><i class="blob blob-a"></i><i class="blob blob-b"></i><i class="blob blob-c"></i></div>
-      <div class="sparkles" aria-hidden="true"><i style="left:32%;--s:5px;--t:10s;--dl:-11s;--x:-10px"></i><i style="left:63%;--s:4px;--t:10s;--dl:-1s;--x:-58px"></i><i style="left:53%;--s:7px;--t:13s;--dl:-12s;--x:37px"></i><i style="left:9%;--s:4px;--t:17s;--dl:-8s;--x:-14px"></i><i style="left:37%;--s:4px;--t:10s;--dl:-4s;--x:-33px"></i><i style="left:5%;--s:5px;--t:13s;--dl:-3s;--x:-39px"></i><i style="left:41%;--s:5px;--t:14s;--dl:-1s;--x:48px"></i><i style="left:79%;--s:5px;--t:15s;--dl:-8s;--x:-29px"></i><i style="left:24%;--s:4px;--t:16s;--dl:-4s;--x:-49px"></i><i style="left:72%;--s:5px;--t:9s;--dl:-14s;--x:-23px"></i><i style="left:75%;--s:5px;--t:17s;--dl:-3s;--x:-8px"></i><i style="left:56%;--s:7px;--t:13s;--dl:-6s;--x:-3px"></i><i style="left:22%;--s:4px;--t:13s;--dl:-4s;--x:44px"></i><i style="left:7%;--s:3px;--t:9s;--dl:-7s;--x:20px"></i><i style="left:37%;--s:7px;--t:17s;--dl:-10s;--x:0px"></i><i style="left:91%;--s:5px;--t:11s;--dl:-10s;--x:-35px"></i><i style="left:10%;--s:6px;--t:12s;--dl:-10s;--x:20px"></i><i style="left:58%;--s:5px;--t:11s;--dl:-5s;--x:-5px"></i><i style="left:97%;--s:7px;--t:14s;--dl:-10s;--x:11px"></i><i style="left:27%;--s:5px;--t:10s;--dl:-13s;--x:-53px"></i><i style="left:92%;--s:4px;--t:13s;--dl:-12s;--x:14px"></i><i style="left:80%;--s:4px;--t:10s;--dl:-5s;--x:59px"></i></div>
+      <div class="hero-glow" aria-hidden="true"><i class="blob blob-a"></i><i class="blob blob-b"></i></div>
       <div class="hero-copy">
         <h1 id="hero-title"><span class="ln"><span>Guard every secret.</span></span><span class="ln"><span class="grad">Trace every read.</span></span></h1>
         <p class="hero-lede">Encrypted storage, tenant isolation and a tamper-evident audit trail, with the observability to run it all on your own infrastructure.</p>
@@ -66,13 +65,8 @@
             <path id="q2" d="M310 230 L560 230"/>
             <path id="q3" d="M310 230 C430 260 470 330 560 330"/>
           </defs>
-          <circle class="g-ringline" cx="280" cy="230" r="150"/>
-          <circle class="g-ringline" cx="280" cy="230" r="205"/>
-          <g class="g-orbit"><circle cx="280" cy="80" r="5" class="g-dot-out"/><circle cx="130" cy="230" r="3" class="g-dot-in"/></g>
-          <g class="g-orbit g-orbit-r"><circle cx="280" cy="25" r="4" class="g-dot-out"/><circle cx="485" cy="230" r="3" class="g-dot-out"/></g>
           <use href="#p1" class="g-flow g-in"/><use href="#p2" class="g-flow g-in"/><use href="#p3" class="g-flow g-in"/>
           <use href="#q1" class="g-flow g-out"/><use href="#q2" class="g-flow g-out"/><use href="#q3" class="g-flow g-out"/>
-          <circle class="g-ring r1" cx="280" cy="230" r="80"/><circle class="g-ring r2" cx="280" cy="230" r="80"/><circle class="g-ring r3" cx="280" cy="230" r="80"/>
           <circle class="g-halo" cx="280" cy="230" r="66"/>
           <circle class="g-core" cx="280" cy="230" r="46"/>
           <path class="g-lock" d="M268 226v-7a12 12 0 0 1 24 0v7"/>
@@ -187,7 +181,7 @@
           <p>Typed client for the API.</p><span class="tile-go">GitHub ↗</span></a>
         <a class="tile tile-wide reveal" href="https://docs.rivergate.dev/kubernetes.html"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><span class="tile-k">Kubernetes Operator</span>
           <p>Sync secrets into Kubernetes using short-lived workload identity.</p>
-          <pre class="mini-yaml"><code>apiVersion: rivergate.dev/v1alpha1
+          <pre class="mini-yaml" data-copy><code>apiVersion: rivergate.dev/v1alpha1
 kind: RivergateSecret
 spec:
   storeRef: rivergate
@@ -205,7 +199,7 @@ spec:
         <h2 id="run-title">Up in<br /><span>two commands.</span></h2>
         <a class="button button-primary" href="https://docs.rivergate.dev/quickstart.html"><span class="btn-label"><span>Open the quickstart</span><em aria-hidden="true">Open the quickstart</em></span><span class="btn-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
-      <pre class="run-code"><code><span class="c"># local development stack</span>
+      <pre class="run-code" data-copy><code><span class="c"># local development stack</span>
 <span class="cmd">make -C rivergate-deployment up</span>
 <span class="cmd">make -C rivergate-deployment bootstrap-admin</span></code></pre>
     </section>
@@ -243,6 +237,41 @@ spec:
         document.querySelectorAll('.keychain,.signals,.strip,.run').forEach(function (e) { io.observe(e); });
         setTimeout(function () { document.querySelectorAll('.reveal,.keychain,.signals,.strip,.run').forEach(function (e) { e.classList.add('in'); }); }, 6000);
       }
+
+
+      // header state + scrollspy
+      var header = document.querySelector('.site-header');
+      var links = [].slice.call(document.querySelectorAll('.site-header nav > a[href^="#"]'));
+      var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      function spy() {
+        header.classList.toggle('scrolled', scrollY > 30);
+        var cur = -1, y = scrollY + innerHeight * .35;
+        targets.forEach(function (t, i) { if (t && t.offsetTop <= y && t.offsetTop + t.offsetHeight > y) cur = i; });
+        links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+      }
+      addEventListener('scroll', spy, { passive: true }); spy();
+
+      // copy-to-clipboard on code blocks
+      document.querySelectorAll('[data-copy]').forEach(function (pre) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'copy-btn'; b.textContent = 'Copy'; b.setAttribute('aria-label', 'Copy code');
+        pre.appendChild(b);
+        b.addEventListener('click', function () {
+          var txt = pre.querySelector('code').innerText.replace(/^# .*\n/, '').replace(/^\$ /gm, '').trim();
+          (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () {
+            b.textContent = 'Copied ✓'; b.classList.add('done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
+          }).catch(function () { b.textContent = 'Press ⌘C'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); });
+        });
+      });
+
+      // theme switch: circular reveal from the toggle
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest && e.target.closest('[data-theme-toggle]');
+        if (!t || reduce || !document.startViewTransition) return;
+        var r = t.getBoundingClientRect();
+        document.documentElement.style.setProperty('--vx', (r.left + r.width / 2) + 'px');
+        document.documentElement.style.setProperty('--vy', (r.top + r.height / 2) + 'px');
+      }, true);
 
       // tile spotlight
       document.querySelectorAll('.tile').forEach(function (t) {

@@ -414,3 +414,58 @@ h2.split span.acc { color: var(--accent-text); }
   .run-code .cmd { width: 100% !important; }
   .js h2.split .ln2 > * { transform: none !important; }
 }
+
+/* ===== useful motion ===== */
+/* theme switch: circular wipe */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: wipe .7s var(--ease); }
+@keyframes wipe { from { clip-path: circle(0 at var(--vx, 95%) var(--vy, 5%)); } to { clip-path: circle(150vmax at var(--vx, 95%) var(--vy, 5%)); } }
+
+/* header compacts + scrollspy pill */
+.site-header { transition: height .4s var(--ease), box-shadow .4s, background .3s, top .4s var(--ease); }
+.site-header.scrolled { height: 50px; box-shadow: 0 16px 44px -14px rgba(30, 50, 0, .4); }
+.site-header nav > a:not(.nav-github)::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--accent-text); transform: scaleX(0); transition: transform .4s var(--ease); }
+.site-header nav > a:not(.nav-github):hover::after, .site-header nav > a.active::after { transform: scaleX(1); }
+.site-header nav > a.active { color: var(--text); }
+
+/* page load */
+body { animation: pageIn .8s ease both; }
+@keyframes pageIn { from { opacity: 0; } }
+
+/* copy button */
+.run-code, .mini-yaml { position: relative; }
+.copy-btn { position: absolute; top: 12px; right: 12px; padding: 6px 12px; border: 1px solid rgba(214, 255, 58, .3); border-radius: 999px; background: rgba(255, 255, 255, .06); color: #d6ff3a; font: 600 11px var(--mono); cursor: pointer; opacity: 0; transform: translateY(-4px); transition: opacity .25s, transform .35s var(--spring), background .2s, color .2s; }
+pre:hover .copy-btn, .copy-btn:focus-visible { opacity: 1; transform: none; }
+.copy-btn:hover { background: #d6ff3a; color: #0b0d02; }
+.copy-btn.done { background: #d6ff3a; color: #0b0d02; opacity: 1; transform: scale(1.06); }
+@media (hover: none) { .copy-btn { opacity: 1; transform: none; } }
+
+/* staggered child reveals */
+.js .deliver-grid .tile, .js .ticks li { transition-property: opacity, transform, background, border-color; }
+.js .ticks li { opacity: 0; transform: translateX(-16px); transition: opacity .7s var(--ease), transform .7s var(--ease), background .25s; }
+.js .in .ticks li { opacity: 1; transform: none; }
+.js .in .ticks li:nth-child(2) { transition-delay: .08s; } .js .in .ticks li:nth-child(3) { transition-delay: .16s; } .js .in .ticks li:nth-child(4) { transition-delay: .24s; } .js .in .ticks li:nth-child(5) { transition-delay: .32s; } .js .in .ticks li:nth-child(6) { transition-delay: .4s; }
+.js .in .ticks li:hover { transform: translateX(6px); transition-delay: 0s; }
+.js .hier li, .js .stack .marquee b { }
+.hier li { opacity: 1; }
+.js .strip .hier li { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease), transform .7s var(--ease); }
+.js .strip.in .hier li { opacity: 1; transform: none; }
+.js .strip.in .hier li:nth-child(2) { transition-delay: .12s; } .js .strip.in .hier li:nth-child(3) { transition-delay: .24s; } .js .strip.in .hier li:nth-child(4) { transition-delay: .36s; }
+
+/* links + footer feedback */
+.rg-foot-cols a, .strip-note a { position: relative; }
+.rg-foot-cta:hover, .rg-top:hover { transform: translateY(-3px); }
+.dock .d-top:hover svg { transform: translateY(-3px); }
+.dock .d-top svg { transition: transform .3s var(--spring); }
+.dock .d-main svg { transition: transform .35s var(--ease); }
+.dock .d-main:hover svg { transform: translateX(4px); }
+.button:active { transform: scale(.97) !important; }
+.theme-toggle:active { transform: scale(.9) !important; }
+.tile:active { transform: scale(.985) !important; }
+.tile-ico { animation: none; }
+.kc-node, .sig-paths span, .marquee b { cursor: default; }
+
+/* tame decorative extras from earlier pass */
+.sparkles, .g-orbit, .g-ring, .g-ringline, .blob-c { display: none; }
+.g-chip, .sig-paths span { animation: none; }
+.module-tag::after { animation-duration: 7s; }

@@ -23,7 +23,8 @@
     var b = e.target.closest && e.target.closest('[data-theme-toggle]');
     if (!b) return;
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    apply(next);
+    var go = function () { apply(next); };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go); else go();
     saveTheme(next);
   });
 })();
