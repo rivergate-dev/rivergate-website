@@ -6,34 +6,34 @@
     <meta name="theme-color" content="#080d17" />
     <meta name="description" content="Rivergate documentation: start locally, understand the security model, integrate clients, deploy, and operate the platform." />
     <link rel="canonical" href="https://rivergate.dev/docs/" />
-    <link rel="icon" type="image/svg+xml" href="/rivergate-icon.svg" />
-    <link rel="stylesheet" href="/docs/docs.css" />
+    <link rel="icon" type="image/svg+xml" href="../rivergate-icon.svg" />
+    <link rel="stylesheet" href="docs.css" />
     <title>Documentation — Rivergate</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to documentation</a>
     <header class="docs-site-header">
-      <a class="docs-lockup" href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="142" height="60" /></a>
+      <a class="docs-lockup" href="../index.html" aria-label="Rivergate home"><img src="../rivergate-lockup.svg" alt="Rivergate" width="142" height="60" /></a>
       <nav class="docs-header-nav" aria-label="Main navigation">
-        <a href="/">Home</a><a href="/docs/" aria-current="page">Docs</a>
+        <a href="../index.html">Home</a><a href="index.html" aria-current="page">Docs</a>
         <a href="https://github.com/rivergate-dev/rivergate" class="docs-github">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <div class="docs-layout">
       <nav class="docs-sidebar" aria-label="Documentation navigation">
-        <p class="sidebar-label">Start here</p><a href="/docs/" aria-current="page">Documentation home</a><a href="/docs/quickstart.html">Quickstart</a>
-        <p class="sidebar-label">Platform</p><a href="/docs/concepts.html">Core concepts</a><a href="/docs/security.html">Security model</a><a href="/docs/roadmap.html">Roadmap and status</a>
-        <p class="sidebar-label">Build and integrate</p><a href="/docs/api.html">REST API and Go SDK</a><a href="/docs/cli.html">Command line</a><a href="/docs/kubernetes.html">Kubernetes Operator</a>
-        <p class="sidebar-label">Run Rivergate</p><a href="/docs/deployment.html">Deployment</a><a href="/docs/observability.html">THOTH observability</a>
+        <p class="sidebar-label">Start here</p><a href="index.html" aria-current="page">Documentation home</a><a href="quickstart.html">Quickstart</a>
+        <p class="sidebar-label">Platform</p><a href="concepts.html">Core concepts</a><a href="security.html">Security model</a><a href="roadmap.html">Roadmap and status</a>
+        <p class="sidebar-label">Build and integrate</p><a href="api.html">REST API and Go SDK</a><a href="cli.html">Command line</a><a href="kubernetes.html">Kubernetes Operator</a>
+        <p class="sidebar-label">Run Rivergate</p><a href="deployment.html">Deployment</a><a href="observability.html">THOTH observability</a>
       </nav>
       <main class="docs-main" id="main">
-        <p class="breadcrumbs"><a href="/">Rivergate</a> / Documentation</p>
+        <p class="breadcrumbs"><a href="../index.html">Rivergate</a> / Documentation</p>
         <h1>Documentation</h1>
         <p class="lead">Start with the platform, then go deeper into access, integrations, and operations. These guides summarize Rivergate's current behavior and link to the implementation source where the detail matters.</p>
 
         <div class="doc-callout warning">
           <strong>Development status</strong>
-          <p>Rivergate is under active development. Manual identity and recovery checks, live Kubernetes delivery verification, parts of the operations smoke, and independent security review remain open. See the <a href="/docs/roadmap.html">roadmap and current verification status</a>.</p>
+          <p>Rivergate is under active development. Manual identity and recovery checks, live Kubernetes delivery verification, parts of the operations smoke, and independent security review remain open. See the <a href="roadmap.html">roadmap and current verification status</a>.</p>
         </div>
 
         <div class="doc-search-wrap">
@@ -44,30 +44,30 @@
 
         <h2>Start here</h2>
         <div class="doc-cards">
-          <a class="doc-card" href="/docs/quickstart.html" data-doc-card><span class="card-kicker">01 / Get running</span><strong>Local quickstart</strong><p>Run the API, worker, database, and dashboard with the development Compose stack.</p></a>
-          <a class="doc-card" href="/docs/concepts.html" data-doc-card><span class="card-kicker">02 / Understand Rivergate</span><strong>Platform concepts</strong><p>Learn how organizations, projects, environments, policies, and versions fit together.</p></a>
-          <a class="doc-card" href="/docs/security.html" data-doc-card><span class="card-kicker">03 / Know the boundaries</span><strong>Security model</strong><p>Review authentication, tenant authorization, key custody, audit, and current limits.</p></a>
-          <a class="doc-card" href="/docs/roadmap.html" data-doc-card><span class="card-kicker">04 / Project status</span><strong>Roadmap and verification</strong><p>See what is implemented, what still needs hands-on verification, and what is future work.</p></a>
+          <a class="doc-card" href="quickstart.html" data-doc-card><span class="card-kicker">01 / Get running</span><strong>Local quickstart</strong><p>Run the API, worker, database, and dashboard with the development Compose stack.</p></a>
+          <a class="doc-card" href="concepts.html" data-doc-card><span class="card-kicker">02 / Understand Rivergate</span><strong>Platform concepts</strong><p>Learn how organizations, projects, environments, policies, and versions fit together.</p></a>
+          <a class="doc-card" href="security.html" data-doc-card><span class="card-kicker">03 / Know the boundaries</span><strong>Security model</strong><p>Review authentication, tenant authorization, key custody, audit, and current limits.</p></a>
+          <a class="doc-card" href="roadmap.html" data-doc-card><span class="card-kicker">04 / Project status</span><strong>Roadmap and verification</strong><p>See what is implemented, what still needs hands-on verification, and what is future work.</p></a>
         </div>
 
         <h2>Build and integrate</h2>
         <div class="doc-cards">
-          <a class="doc-card" href="/docs/api.html" data-doc-card><span class="card-kicker">API / SDK</span><strong>Build with Rivergate</strong><p>Explore the versioned REST API, OpenAPI contract, personal tokens, and Go SDK.</p></a>
-          <a class="doc-card" href="/docs/cli.html" data-doc-card><span class="card-kicker">CLI</span><strong>Work from the terminal</strong><p>Authenticate the CLI and list or retrieve resources using your Rivergate policy.</p></a>
-          <a class="doc-card" href="/docs/kubernetes.html" data-doc-card><span class="card-kicker">Kubernetes</span><strong>Connect workloads</strong><p>Understand projected identity, scoped policies, and namespaced secret delivery.</p></a>
+          <a class="doc-card" href="api.html" data-doc-card><span class="card-kicker">API / SDK</span><strong>Build with Rivergate</strong><p>Explore the versioned REST API, OpenAPI contract, personal tokens, and Go SDK.</p></a>
+          <a class="doc-card" href="cli.html" data-doc-card><span class="card-kicker">CLI</span><strong>Work from the terminal</strong><p>Authenticate the CLI and list or retrieve resources using your Rivergate policy.</p></a>
+          <a class="doc-card" href="kubernetes.html" data-doc-card><span class="card-kicker">Kubernetes</span><strong>Connect workloads</strong><p>Understand projected identity, scoped policies, and namespaced secret delivery.</p></a>
         </div>
 
         <h2>Deploy and operate</h2>
         <div class="doc-cards">
-          <a class="doc-card" href="/docs/deployment.html" data-doc-card><span class="card-kicker">Self-host</span><strong>Deployment options</strong><p>Compare local Compose development and the Rivergate Helm charts.</p></a>
-          <a class="doc-card" href="/docs/observability.html" data-doc-card><span class="card-kicker">THOTH</span><strong>Observe the platform</strong><p>Configure metrics and OTLP export while keeping telemetry separate from audit.</p></a>
-          <a class="doc-card" href="/contributing.html" data-doc-card><span class="card-kicker">Community</span><strong>Contribute to Rivergate</strong><p>Find the correct repository and ways to improve the project.</p></a>
+          <a class="doc-card" href="deployment.html" data-doc-card><span class="card-kicker">Self-host</span><strong>Deployment options</strong><p>Compare local Compose development and the Rivergate Helm charts.</p></a>
+          <a class="doc-card" href="observability.html" data-doc-card><span class="card-kicker">THOTH</span><strong>Observe the platform</strong><p>Configure metrics and OTLP export while keeping telemetry separate from audit.</p></a>
+          <a class="doc-card" href="../contributing.html" data-doc-card><span class="card-kicker">Community</span><strong>Contribute to Rivergate</strong><p>Find the correct repository and ways to improve the project.</p></a>
         </div>
 
         <p>For the full implementation notes, use the source links in each guide. Rivergate's public website and the authenticated product dashboard are separate: the dashboard is part of the core application and runs locally at <code>127.0.0.1:5173</code> in the development stack.</p>
       </main>
     </div>
-    <footer class="docs-footer"><a href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="118" height="50" /></a><span>Open-source secrets management, built in the open.</span><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contributing.html">Contributing</a><a href="https://github.com/rivergate-dev/rivergate">GitHub ↗</a></nav></footer>
-    <script src="/docs/search.js" defer></script>
+    <footer class="docs-footer"><a href="../index.html" aria-label="Rivergate home"><img src="../rivergate-lockup.svg" alt="Rivergate" width="118" height="50" /></a><span>Open-source secrets management, built in the open.</span><nav aria-label="Footer"><a href="../about.html">About</a><a href="../contributing.html">Contributing</a><a href="https://github.com/rivergate-dev/rivergate">GitHub ↗</a></nav></footer>
+    <script src="search.js" defer></script>
   </body>
 </html>

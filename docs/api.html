@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#080d17" />
     <meta name="description" content="Use the Rivergate versioned REST API and Go SDK to integrate secrets into applications." />
-    <link rel="canonical" href="https://rivergate.dev/docs/api.html" /><link rel="icon" type="image/svg+xml" href="/rivergate-icon.svg" /><link rel="stylesheet" href="/docs/docs.css" />
+    <link rel="canonical" href="https://rivergate.dev/docs/api.html" /><link rel="icon" type="image/svg+xml" href="../rivergate-icon.svg" /><link rel="stylesheet" href="docs.css" />
     <title>REST API and Go SDK — Rivergate docs</title>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to documentation</a><header class="docs-site-header"><a class="docs-lockup" href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="142" height="60" /></a><nav class="docs-header-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/docs/">Docs</a><a href="https://github.com/rivergate-dev/rivergate" class="docs-github">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+    <a class="skip-link" href="#main">Skip to documentation</a><header class="docs-site-header"><a class="docs-lockup" href="../index.html" aria-label="Rivergate home"><img src="../rivergate-lockup.svg" alt="Rivergate" width="142" height="60" /></a><nav class="docs-header-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="index.html">Docs</a><a href="https://github.com/rivergate-dev/rivergate" class="docs-github">GitHub <span aria-hidden="true">↗</span></a></nav></header>
     <div class="docs-layout">
-      <nav class="docs-sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Start here</p><a href="/docs/">Documentation home</a><a href="/docs/quickstart.html">Quickstart</a><p class="sidebar-label">Platform</p><a href="/docs/concepts.html">Core concepts</a><a href="/docs/security.html">Security model</a><a href="/docs/roadmap.html">Roadmap and status</a><p class="sidebar-label">Build and integrate</p><a href="/docs/api.html" aria-current="page">REST API and Go SDK</a><a href="/docs/cli.html">Command line</a><a href="/docs/kubernetes.html">Kubernetes Operator</a><p class="sidebar-label">Run Rivergate</p><a href="/docs/deployment.html">Deployment</a><a href="/docs/observability.html">THOTH observability</a></nav>
+      <nav class="docs-sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Start here</p><a href="index.html">Documentation home</a><a href="quickstart.html">Quickstart</a><p class="sidebar-label">Platform</p><a href="concepts.html">Core concepts</a><a href="security.html">Security model</a><a href="roadmap.html">Roadmap and status</a><p class="sidebar-label">Build and integrate</p><a href="api.html" aria-current="page">REST API and Go SDK</a><a href="cli.html">Command line</a><a href="kubernetes.html">Kubernetes Operator</a><p class="sidebar-label">Run Rivergate</p><a href="deployment.html">Deployment</a><a href="observability.html">THOTH observability</a></nav>
       <main class="docs-main" id="main">
-        <p class="breadcrumbs"><a href="/docs/">Documentation</a> / Build and integrate / API and Go SDK</p>
+        <p class="breadcrumbs"><a href="index.html">Documentation</a> / Build and integrate / API and Go SDK</p>
         <h1>Integrate with Rivergate.</h1>
         <p class="lead">The versioned REST API is the integration boundary for the CLI, Go SDK, dashboard, and Kubernetes Operator. Client credentials inherit Rivergate authorization; they do not bypass it.</p>
         <h2>API contract</h2>
@@ -28,9 +28,9 @@
         <p>The SDK accepts plain HTTP only for loopback addresses. Secret values returned by explicit reads are plaintext in process memory; never log or persist them without a separate protection decision.</p>
         <h2>More API detail</h2>
         <div class="doc-cards"><a class="doc-card" href="https://github.com/rivergate-dev/rivergate/blob/main/docs/api/developer-guide.md"><span class="card-kicker">Canonical guide</span><strong>API, SDK, and CLI developer guide</strong><p>Full authentication flows, request examples, error semantics, and current limitations.</p></a><a class="doc-card" href="https://github.com/rivergate-dev/rivergate/blob/main/docs/architecture/secrets-api.md"><span class="card-kicker">API design</span><strong>Secrets API contract</strong><p>Detailed resource and version behavior from the application repository.</p></a></div>
-        <div class="doc-pagination"><a href="/docs/security.html"><span>Previous</span><strong>← Security model</strong></a><a href="/docs/cli.html"><span>Next</span><strong>Command line →</strong></a></div>
+        <div class="doc-pagination"><a href="security.html"><span>Previous</span><strong>← Security model</strong></a><a href="cli.html"><span>Next</span><strong>Command line →</strong></a></div>
       </main>
     </div>
-    <footer class="docs-footer"><a href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="118" height="50" /></a><span>Open-source secrets management, built in the open.</span><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contributing.html">Contributing</a><a href="https://github.com/rivergate-dev/rivergate">GitHub ↗</a></nav></footer>
+    <footer class="docs-footer"><a href="../index.html" aria-label="Rivergate home"><img src="../rivergate-lockup.svg" alt="Rivergate" width="118" height="50" /></a><span>Open-source secrets management, built in the open.</span><nav aria-label="Footer"><a href="../about.html">About</a><a href="../contributing.html">Contributing</a><a href="https://github.com/rivergate-dev/rivergate">GitHub ↗</a></nav></footer>
   </body>
 </html>

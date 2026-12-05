@@ -11,7 +11,7 @@ This repository contains the public Rivergate home website at [rivergate.dev](ht
 
 ## Preview
 
-Open `index.html` directly or serve this directory with any static HTTP server. For example, run `python3 -m http.server 8000` from this directory and visit `http://127.0.0.1:8000`. There is no JavaScript build step or dependency installation.
+Serve this directory with any static HTTP server (pages use root-absolute paths such as `/styles.css`, so opening `index.html` via `file://` will not load styles). For example, run `python3 -m http.server 8000` from this directory and visit `http://127.0.0.1:8000`. There is no JavaScript build step or dependency installation.
 
 ## Source files
 

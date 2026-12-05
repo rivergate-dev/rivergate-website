@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080d17" /><meta name="description" content="Run Rivergate locally with the development Docker Compose stack." />
-    <link rel="canonical" href="https://rivergate.dev/docs/quickstart.html" /><link rel="icon" type="image/svg+xml" href="/rivergate-icon.svg" /><link rel="stylesheet" href="/docs/docs.css" />
+    <link rel="canonical" href="https://rivergate.dev/docs/quickstart.html" /><link rel="icon" type="image/svg+xml" href="../rivergate-icon.svg" /><link rel="stylesheet" href="docs.css" />
     <title>Local quickstart — Rivergate docs</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to documentation</a>
-    <header class="docs-site-header"><a class="docs-lockup" href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="142" height="60" /></a><nav class="docs-header-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/docs/">Docs</a><a href="https://github.com/rivergate-dev/rivergate" class="docs-github">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+    <header class="docs-site-header"><a class="docs-lockup" href="../index.html" aria-label="Rivergate home"><img src="../rivergate-lockup.svg" alt="Rivergate" width="142" height="60" /></a><nav class="docs-header-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="index.html">Docs</a><a href="https://github.com/rivergate-dev/rivergate" class="docs-github">GitHub <span aria-hidden="true">↗</span></a></nav></header>
     <div class="docs-layout">
-      <nav class="docs-sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Start here</p><a href="/docs/">Documentation home</a><a href="/docs/quickstart.html" aria-current="page">Quickstart</a><p class="sidebar-label">Platform</p><a href="/docs/concepts.html">Core concepts</a><a href="/docs/security.html">Security model</a><a href="/docs/roadmap.html">Roadmap and status</a><p class="sidebar-label">Build and integrate</p><a href="/docs/api.html">REST API and Go SDK</a><a href="/docs/cli.html">Command line</a><a href="/docs/kubernetes.html">Kubernetes Operator</a><p class="sidebar-label">Run Rivergate</p><a href="/docs/deployment.html">Deployment</a><a href="/docs/observability.html">THOTH observability</a></nav>
+      <nav class="docs-sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Start here</p><a href="index.html">Documentation home</a><a href="quickstart.html" aria-current="page">Quickstart</a><p class="sidebar-label">Platform</p><a href="concepts.html">Core concepts</a><a href="security.html">Security model</a><a href="roadmap.html">Roadmap and status</a><p class="sidebar-label">Build and integrate</p><a href="api.html">REST API and Go SDK</a><a href="cli.html">Command line</a><a href="kubernetes.html">Kubernetes Operator</a><p class="sidebar-label">Run Rivergate</p><a href="deployment.html">Deployment</a><a href="observability.html">THOTH observability</a></nav>
       <main class="docs-main" id="main">
-        <p class="breadcrumbs"><a href="/docs/">Documentation</a> / Quickstart</p>
+        <p class="breadcrumbs"><a href="index.html">Documentation</a> / Quickstart</p>
         <h1>Run Rivergate locally.</h1>
         <p class="lead">Start the development stack with Docker Compose. It runs the Rivergate API, worker, PostgreSQL, Redis, and the authenticated product dashboard on your machine.</p>
         <div class="doc-callout warning"><strong>For local development only</strong><p>The Compose stack binds its published ports to loopback and creates development-only credentials and key material. It is not a production deployment recipe.</p></div>
@@ -35,10 +35,10 @@
         <pre><code>make -C rivergate-deployment down</code></pre>
         <p>Named database volumes persist after stopping. To reset local state, follow the explicit cleanup steps in the <a href="https://github.com/rivergate-dev/rivergate-deployment/blob/main/docs/operations/development.md">deployment development guide</a>; removing credential files alone does not remove database data.</p>
         <h2>Next steps</h2>
-        <div class="doc-cards"><a class="doc-card" href="/docs/concepts.html"><span class="card-kicker">Learn</span><strong>Platform concepts</strong><p>See how tenancy, policies, and secret versions work.</p></a><a class="doc-card" href="/docs/api.html"><span class="card-kicker">Build</span><strong>Use the API</strong><p>Connect a client through the versioned REST API.</p></a></div>
-        <div class="doc-pagination"><a href="/docs/"><span>Previous</span><strong>← Docs home</strong></a><a href="/docs/concepts.html"><span>Next</span><strong>Core concepts →</strong></a></div>
+        <div class="doc-cards"><a class="doc-card" href="concepts.html"><span class="card-kicker">Learn</span><strong>Platform concepts</strong><p>See how tenancy, policies, and secret versions work.</p></a><a class="doc-card" href="api.html"><span class="card-kicker">Build</span><strong>Use the API</strong><p>Connect a client through the versioned REST API.</p></a></div>
+        <div class="doc-pagination"><a href="index.html"><span>Previous</span><strong>← Docs home</strong></a><a href="concepts.html"><span>Next</span><strong>Core concepts →</strong></a></div>
       </main>
     </div>
-    <footer class="docs-footer"><a href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="118" height="50" /></a><span>Open-source secrets management, built in the open.</span><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contributing.html">Contributing</a><a href="https://github.com/rivergate-dev/rivergate">GitHub ↗</a></nav></footer>
+    <footer class="docs-footer"><a href="../index.html" aria-label="Rivergate home"><img src="../rivergate-lockup.svg" alt="Rivergate" width="118" height="50" /></a><span>Open-source secrets management, built in the open.</span><nav aria-label="Footer"><a href="../about.html">About</a><a href="../contributing.html">Contributing</a><a href="https://github.com/rivergate-dev/rivergate">GitHub ↗</a></nav></footer>
   </body>
 </html>
