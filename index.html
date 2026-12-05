@@ -4,10 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#07111d" />
-    <meta name="description" content="Rivergate is a self-hosted secrets management platform with tenant-scoped access, encrypted secret versions, workload delivery, and service observability." />
+    <meta name="description" content="Rivergate is a self-hosted secrets platform with tenant-scoped access, encrypted secret versions, workload identity, and operational visibility." />
     <meta property="og:title" content="Rivergate — secrets with clear boundaries" />
     <meta property="og:description" content="A self-hosted control plane for application secrets, workload delivery, and operational visibility." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rivergate.dev/" />
+    <link rel="canonical" href="https://rivergate.dev/" />
     <title>Rivergate — secrets with clear boundaries</title>
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <link rel="stylesheet" href="/styles.css" />
@@ -21,7 +23,8 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#platform">Platform</a>
-        <a href="#how-it-works">How it works</a>
+        <a href="#developers">Developers</a>
+        <a href="#security">Security</a>
         <a class="nav-github" href="https://github.com/rivergate-dev/rivergate">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
@@ -31,10 +34,10 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="live-dot"></span> Self-hosted secrets management</p>
           <h1 id="hero-title">Secrets with<br /><span>clear boundaries.</span></h1>
-          <p class="hero-lede">Rivergate gives teams one place to protect application secrets, control who can use them, and deliver them to workloads.</p>
+          <p class="hero-lede">Rivergate gives teams one place to protect application secrets, decide who can use them, and deliver approved values to workloads.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/rivergate-dev/rivergate">Explore Rivergate <span aria-hidden="true">↗</span></a>
-            <a class="button button-quiet" href="#platform">See the platform <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="https://github.com/rivergate-dev/rivergate">Explore the project <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#platform">Meet the platform <span aria-hidden="true">↓</span></a>
           </div>
           <div class="trust-row" aria-label="Platform characteristics">
             <span><i aria-hidden="true">✓</i> Self-hosted</span>
@@ -42,18 +45,19 @@
             <span><i aria-hidden="true">✓</i> Open source</span>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="node node-top"><span>ORG</span><b>Acme</b></div>
+        <div class="hero-art" role="img" aria-label="Illustration of Rivergate's organization, project, and environment boundaries">
+          <div class="orbit orbit-one" aria-hidden="true"></div>
+          <div class="orbit orbit-two" aria-hidden="true"></div>
+          <div class="node node-top"><span>ORGANIZATION</span><b>Acme</b></div>
           <div class="node node-left"><span>PROJECT</span><b>Payments</b></div>
           <div class="node node-right"><span>ENVIRONMENT</span><b>Production</b></div>
           <div class="core-card">
             <div class="core-mark"><img src="/mark.svg" alt="" width="54" height="54" /></div>
             <span class="core-label">RIVERGATE</span>
             <strong>One control plane</strong>
-            <div class="core-status"><span class="live-dot"></span> Protected by policy and audit</div>
+            <div class="core-status"><span class="live-dot"></span> Policy, encryption, audit</div>
           </div>
-          <div class="art-caption">Organization → Project → Environment → Secret</div>
+          <p class="art-caption">Organization → Project → Environment → Secret</p>
         </div>
         <div class="hero-grid" aria-hidden="true"></div>
       </section>
@@ -62,21 +66,21 @@
         <div class="section-heading">
           <p class="eyebrow">One platform, connected capabilities</p>
           <h2 id="platform-title">Keep the secret.<br /><span>Keep control of access.</span></h2>
-          <p>Rivergate combines encrypted secret storage, explicit authorization, and operational visibility in a self-hosted platform.</p>
+          <p>Rivergate combines encrypted secret storage, explicit authorization, and operational visibility in a platform you run in your own environment.</p>
         </div>
         <div class="capability-grid">
           <article class="capability-card anubis-card">
             <div class="card-top"><span class="module-index">01 / ANUBIS</span><span class="card-icon" aria-hidden="true">◇</span></div>
             <h3>Secrets, versioned and protected.</h3>
-            <p>Store secrets inside organization, project, and environment boundaries. Rivergate encrypts immutable versions and checks policy before access.</p>
-            <ul><li>Scoped roles and policies</li><li>Version history and rollback</li><li>Durable audit events</li></ul>
-            <div class="card-line"></div>
+            <p>Keep secrets inside organization, project, and environment boundaries. Encrypted versions are checked against policy before a value is returned.</p>
+            <ul><li>Scoped roles and policies</li><li>Version history and rollback</li><li>Append-only audit records</li></ul>
+            <div class="card-line" aria-hidden="true"></div>
           </article>
           <article class="capability-card thoth-card">
             <div class="card-top"><span class="module-index">02 / THOTH</span><span class="card-icon" aria-hidden="true">⌁</span></div>
-            <h3>Know how the platform is doing.</h3>
-            <p>See live API, dependency, pool, and worker health. Export operational telemetry to the systems your team already uses.</p>
-            <ul><li>Metrics and health signals</li><li>OpenTelemetry export</li><li>Separate from security audit</li></ul>
+            <h3>See how the platform is doing.</h3>
+            <p>Inspect API, dependency, connection-pool, and worker health. Send operational telemetry to the systems your team already uses.</p>
+            <ul><li>Health and metrics</li><li>OpenTelemetry export</li><li>Separate from security audit</li></ul>
             <div class="telemetry-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </article>
         </div>
@@ -87,13 +91,13 @@
           <div>
             <p class="eyebrow">Designed around your tenancy</p>
             <h2 id="boundary-title">Your structure.<br /><span>Your authorization.</span></h2>
-            <p class="boundary-copy">An identity provider proves who signed in. Rivergate decides what that identity can access in each organization. A shared identity provider does not merge tenant boundaries.</p>
+            <p class="boundary-copy">An identity provider confirms who signed in. Rivergate separately decides what that identity can access in each organization. A shared identity provider does not merge tenant permissions.</p>
           </div>
           <div class="boundary-stack" aria-label="Rivergate resource hierarchy">
-            <div class="boundary-row"><span class="boundary-symbol">◎</span><span><b>Organization</b><small>Membership, policies, audit scope</small></span><span class="boundary-tag">TENANT</span></div>
-            <div class="boundary-row"><span class="boundary-symbol">◇</span><span><b>Project</b><small>Application and key boundary</small></span></div>
-            <div class="boundary-row"><span class="boundary-symbol">▦</span><span><b>Environment</b><small>Deployment context</small></span></div>
-            <div class="boundary-row boundary-row-last"><span class="boundary-symbol">⌑</span><span><b>Secret + versions</b><small>Encrypted data, scoped retrieval</small></span></div>
+            <div class="boundary-row"><span class="boundary-symbol" aria-hidden="true">◎</span><span><b>Organization</b><small>Membership, policy, audit scope</small></span><span class="boundary-tag">TENANT</span></div>
+            <div class="boundary-row"><span class="boundary-symbol" aria-hidden="true">◇</span><span><b>Project</b><small>Application and key boundary</small></span></div>
+            <div class="boundary-row"><span class="boundary-symbol" aria-hidden="true">▦</span><span><b>Environment</b><small>Deployment context</small></span></div>
+            <div class="boundary-row boundary-row-last"><span class="boundary-symbol" aria-hidden="true">⌑</span><span><b>Secret and versions</b><small>Encrypted data, scoped retrieval</small></span></div>
           </div>
         </div>
       </section>
@@ -102,20 +106,85 @@
         <div class="workflow-heading">
           <p class="eyebrow">From setup to workload</p>
           <h2 id="workflow-title">A clear path from<br /><span>secret to service.</span></h2>
-          <p>Use Rivergate directly through its API, CLI, or Go SDK. Deliver approved values to Kubernetes workloads with the Operator.</p>
+          <p>Use the Rivergate API directly or work through the CLI and Go SDK. The Kubernetes Operator connects workloads using configured workload identity.</p>
         </div>
         <ol class="steps">
-          <li><span class="step-number">01</span><div><b>Run it where you need it</b><p>Start with your own deployment boundary and database.</p></div></li>
-          <li><span class="step-number">02</span><div><b>Set up identity and policy</b><p>Connect OIDC and map identities to Rivergate roles.</p></div></li>
-          <li><span class="step-number">03</span><div><b>Store and version secrets</b><p>Keep metadata, encrypted values, and audit in one platform.</p></div></li>
-          <li><span class="step-number">04</span><div><b>Give workloads scoped access</b><p>Exchange workload identity for short-lived, authorized delivery.</p></div></li>
+          <li><span class="step-number">01</span><div><b>Run Rivergate in your environment</b><p>Choose the deployment setup that fits your infrastructure.</p></div></li>
+          <li><span class="step-number">02</span><div><b>Connect identity and define access</b><p>Configure OIDC, then grant roles and policies within each organization.</p></div></li>
+          <li><span class="step-number">03</span><div><b>Store and version secrets</b><p>Keep encrypted values, metadata, and audit history together.</p></div></li>
+          <li><span class="step-number">04</span><div><b>Connect your tools and workloads</b><p>Use API tokens for clients or configure workload identity for Kubernetes delivery.</p></div></li>
         </ol>
+      </section>
+
+      <section class="developers section-wrap" id="developers" aria-labelledby="developers-title">
+        <div class="section-heading">
+          <p class="eyebrow">A modular project</p>
+          <h2 id="developers-title">Pick the tools<br /><span>your stack needs.</span></h2>
+          <p>Rivergate is developed as focused, open source repositories. Start with the core service, then add the clients and deployment tools that fit your setup.</p>
+        </div>
+        <div class="tool-grid">
+          <a class="tool-card" href="https://github.com/rivergate-dev/rivergate">
+            <span class="tool-index">01</span><span class="tool-arrow" aria-hidden="true">↗</span>
+            <h3>Core API</h3><p>Secrets platform, REST API, and authenticated administration dashboard.</p>
+            <span class="tool-link">rivergate</span>
+          </a>
+          <a class="tool-card" href="https://github.com/rivergate-dev/rivergate-cli">
+            <span class="tool-index">02</span><span class="tool-arrow" aria-hidden="true">↗</span>
+            <h3>Command line</h3><p>Manage Rivergate from a terminal and automate common workflows in scripts.</p>
+            <span class="tool-link">rivergate-cli</span>
+          </a>
+          <a class="tool-card" href="https://github.com/rivergate-dev/rivergate-sdk-go">
+            <span class="tool-index">03</span><span class="tool-arrow" aria-hidden="true">↗</span>
+            <h3>Go SDK</h3><p>Integrate Rivergate API operations into services and tools written in Go.</p>
+            <span class="tool-link">rivergate-sdk-go</span>
+          </a>
+          <a class="tool-card" href="https://github.com/rivergate-dev/rivergate-operator">
+            <span class="tool-index">04</span><span class="tool-arrow" aria-hidden="true">↗</span>
+            <h3>Kubernetes Operator</h3><p>Configure namespaced workload identity and secret delivery to Kubernetes.</p>
+            <span class="tool-link">rivergate-operator</span>
+          </a>
+          <a class="tool-card" href="https://github.com/rivergate-dev/rivergate-helm">
+            <span class="tool-index">05</span><span class="tool-arrow" aria-hidden="true">↗</span>
+            <h3>Helm charts</h3><p>Find the application and Kubernetes Operator charts for cluster installs.</p>
+            <span class="tool-link">rivergate-helm</span>
+          </a>
+          <a class="tool-card" href="https://github.com/rivergate-dev/rivergate-deployment">
+            <span class="tool-index">06</span><span class="tool-arrow" aria-hidden="true">↗</span>
+            <h3>Deployment</h3><p>Follow the self-hosted deployment and operations guidance.</p>
+            <span class="tool-link">rivergate-deployment</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="security-section" id="security" aria-labelledby="security-title">
+        <div class="section-wrap security-layout">
+          <div class="security-intro">
+            <p class="eyebrow">Security built into the boundaries</p>
+            <h2 id="security-title">Make access<br /><span>deliberate.</span></h2>
+            <p>Rivergate is designed to keep identity, tenant authorization, encryption, and audit responsibilities explicit.</p>
+            <a class="text-link" href="https://github.com/rivergate-dev/rivergate/blob/main/docs/architecture/security.md">Read the security architecture <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="security-list">
+            <article><span class="security-icon" aria-hidden="true">01</span><div><h3>Encrypted secret versions</h3><p>Secret values are stored as encrypted, immutable versions.</p></div></article>
+            <article><span class="security-icon" aria-hidden="true">02</span><div><h3>Default-deny tenant access</h3><p>Authorization is scoped to organizations, projects, environments, and secrets.</p></div></article>
+            <article><span class="security-icon" aria-hidden="true">03</span><div><h3>Auditable changes and reads</h3><p>Security events are recorded separately from operational telemetry.</p></div></article>
+            <article><span class="security-icon" aria-hidden="true">04</span><div><h3>Workload identity boundaries</h3><p>Kubernetes access is mapped to an exact cluster and service account identity.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-section section-wrap" aria-labelledby="status-title">
+        <div class="status-card">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <div><p class="eyebrow">Project status</p><h2 id="status-title">Rivergate is in active development.</h2><p>Automated checks cover core components. Manual identity, recovery, and workload-delivery exercises, along with an independent security review, remain in progress. Review the roadmap before production adoption.</p></div>
+          <a class="text-link" href="https://github.com/rivergate-dev/rivergate/blob/main/docs/product-roadmap.md">Read the roadmap <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
 
       <section class="closing section-wrap" aria-labelledby="closing-title">
         <div class="closing-card">
-          <div><p class="eyebrow">Built in the open</p><h2 id="closing-title">Take control of<br />your secrets.</h2><p>Explore the source, follow the project, and build with Rivergate.</p></div>
-          <a class="button button-primary" href="https://github.com/rivergate-dev/rivergate">View the project on GitHub <span aria-hidden="true">↗</span></a>
+          <div><p class="eyebrow">Built in the open</p><h2 id="closing-title">Take control of<br />your secrets.</h2><p>Explore the source and follow Rivergate's progress.</p></div>
+          <a class="button button-primary" href="https://github.com/rivergate-dev/rivergate">View Rivergate on GitHub <span aria-hidden="true">↗</span></a>
           <div class="closing-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
       </section>
@@ -124,7 +193,14 @@
     <footer class="site-footer section-wrap">
       <a class="brand" href="#top"><img src="/mark.svg" alt="" width="30" height="30" /><span>RIVERGATE</span></a>
       <p>Self-hosted secrets management. Built in the open.</p>
-      <a href="https://github.com/rivergate-dev/rivergate">Source on GitHub <span aria-hidden="true">↗</span></a>
+      <nav aria-label="Project repositories">
+        <a href="https://github.com/rivergate-dev/rivergate">Core</a>
+        <a href="https://github.com/rivergate-dev/rivergate-cli">CLI</a>
+        <a href="https://github.com/rivergate-dev/rivergate-sdk-go">Go SDK</a>
+        <a href="https://github.com/rivergate-dev/rivergate-operator">Operator</a>
+        <a href="https://github.com/rivergate-dev/rivergate-helm">Helm</a>
+        <a href="https://github.com/rivergate-dev/rivergate-deployment">Deployment</a>
+      </nav>
     </footer>
   </body>
 </html>
