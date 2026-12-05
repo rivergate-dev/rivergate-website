@@ -70,3 +70,28 @@ html[data-theme="dark"] img.logo-light { display: none !important; }
 .theme-toggle .i-moon { display: none; }
 html:not([data-theme="dark"]) .theme-toggle .i-sun { display: none; }
 html:not([data-theme="dark"]) .theme-toggle .i-moon { display: block; }
+
+/* shared footer */
+.rg-footer { margin-top: 40px; border-top: 1px solid var(--line); background: linear-gradient(180deg, transparent, var(--surface-2)); color: var(--muted); }
+.rg-footer-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr); gap: 56px; width: min(1120px, calc(100% - 60px)); margin: 0 auto; padding: 56px 0 44px; }
+.rg-foot-brand .brand { display: inline-flex; margin-bottom: 18px; }
+.rg-foot-brand .brand img { width: 112px; height: auto; }
+.rg-foot-brand p { max-width: 300px; margin: 0 0 22px; font-size: 14px; line-height: 1.7; }
+.rg-foot-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; transition: border-color .18s ease, transform .18s ease; }
+.rg-foot-cta:hover { border-color: var(--accent); transform: translateY(-2px); }
+.rg-foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.rg-foot-cols h4 { margin: 0 0 16px; color: var(--text); font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.rg-foot-cols a { display: block; padding: 5px 0; color: var(--muted); font-size: 14px; transition: color .15s ease, transform .15s ease; }
+.rg-foot-cols a:hover { color: var(--accent-text); transform: translateX(2px); }
+.rg-footer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; width: min(1120px, calc(100% - 60px)); margin: 0 auto; padding: 20px 0 28px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
+.rg-footer-bar .rg-top { color: var(--muted); }
+.rg-footer-bar .rg-top:hover { color: var(--accent-text); }
+@media (max-width: 860px) {
+  .rg-footer-inner { grid-template-columns: 1fr; gap: 36px; padding: 44px 0 32px; }
+}
+@media (max-width: 560px) {
+  .rg-footer-inner, .rg-footer-bar { width: calc(100% - 40px); }
+  .rg-foot-cols { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .rg-foot-cols > div:first-child { grid-column: 1 / -1; }
+  .rg-footer-bar { flex-direction: column; align-items: flex-start; }
+}

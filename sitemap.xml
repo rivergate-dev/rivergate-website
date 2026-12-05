@@ -4,9 +4,17 @@
   <url><loc>https://rivergate.dev/docs/</loc></url>
   <url><loc>https://rivergate.dev/docs/quickstart.html</loc></url>
   <url><loc>https://rivergate.dev/docs/concepts.html</loc></url>
-  <url><loc>https://rivergate.dev/docs/security.html</loc></url>
+  <url><loc>https://rivergate.dev/docs/authentication.html</loc></url>
+  <url><loc>https://rivergate.dev/docs/secrets.html</loc></url>
+  <url><loc>https://rivergate.dev/docs/keys.html</loc></url>
+  <url><loc>https://rivergate.dev/docs/rotation.html</loc></url>
+  <url><loc>https://rivergate.dev/docs/audit.html</loc></url>
   <url><loc>https://rivergate.dev/docs/api.html</loc></url>
+  <url><loc>https://rivergate.dev/docs/cli.html</loc></url>
+  <url><loc>https://rivergate.dev/docs/sdk.html</loc></url>
   <url><loc>https://rivergate.dev/docs/kubernetes.html</loc></url>
   <url><loc>https://rivergate.dev/docs/deployment.html</loc></url>
   <url><loc>https://rivergate.dev/docs/observability.html</loc></url>
+  <url><loc>https://rivergate.dev/docs/recovery.html</loc></url>
+  <url><loc>https://rivergate.dev/docs/security.html</loc></url>
 </urlset>

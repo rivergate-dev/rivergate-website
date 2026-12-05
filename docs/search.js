@@ -1,11 +1,20 @@
 const docs = [
-  { title: "Quickstart", description: "Run Rivergate locally with Docker Compose.", href: "quickstart.html", keywords: "install local development compose dashboard api" },
-  { title: "Platform concepts", description: "Understand organizations, projects, environments, and secret versions.", href: "concepts.html", keywords: "tenancy hierarchy anubis secrets thoth architecture" },
-  { title: "Security model", description: "Identity, authorization, encryption, audit, and current review status.", href: "security.html", keywords: "oidc cryptography key audit access policy security" },
-  { title: "API, SDK and CLI", description: "Use the versioned REST API and official Go client.", href: "api.html", keywords: "openapi tokens sdk http rest cli terminal command line" },
-  { title: "Kubernetes Operator", description: "Connect Kubernetes workloads using scoped identity.", href: "kubernetes.html", keywords: "operator helm crd workload serviceaccount secret" },
-  { title: "Deployment", description: "Choose local Compose or the application Helm chart.", href: "deployment.html", keywords: "docker compose helm postgres redis deploy" },
-  { title: "THOTH observability", description: "Metrics, OTLP, health signals, and integration boundaries.", href: "observability.html", keywords: "thoth prometheus opentelemetry logs traces metrics" }
+  { title: "Overview", description: "Guide map and how the pieces fit together.", href: "index.html", keywords: "documentation home components architecture" },
+  { title: "Quickstart", description: "Run Rivergate locally with Docker Compose and store your first secret.", href: "quickstart.html", keywords: "install local development compose dashboard api bootstrap keycloak" },
+  { title: "Core concepts", description: "Organizations, projects, environments, identity and authorization.", href: "concepts.html", keywords: "tenancy hierarchy anubis thoth secrets versions tenant isolation" },
+  { title: "Authentication", description: "Bootstrap administrator, OIDC, sessions, API tokens and break-glass recovery.", href: "authentication.html", keywords: "oidc keycloak login sso csrf session token bootstrap recovery password identity" },
+  { title: "Secrets and access", description: "Secret lifecycle, versions, rollback, roles, scoped policies and machine principals.", href: "secrets.html", keywords: "rbac roles policy permissions owner admin developer secret_reader auditor rollback version" },
+  { title: "Keys and encryption", description: "Envelope encryption, key hierarchy and root-key custody.", href: "keys.html", keywords: "aes gcm kek dek root key encryption kms wrap" },
+  { title: "Rotation and credentials", description: "Key rotation, replacement schedules and dynamic PostgreSQL credentials.", href: "rotation.html", keywords: "rotate rewrap lease dynamic postgres idempotency schedule root key organization project" },
+  { title: "Audit log", description: "Hash-chained audit records, signed checkpoints and fail-closed reads.", href: "audit.html", keywords: "audit checkpoint hash chain ed25519 events logging compliance" },
+  { title: "REST API", description: "Authentication, errors, pagination, tokens and route reference.", href: "api.html", keywords: "openapi http rest routes endpoint bearer token csrf errors pagination" },
+  { title: "Command line", description: "Install and use the rivergate CLI.", href: "cli.html", keywords: "terminal cli rivergate auth login secret get request scripts" },
+  { title: "Go SDK", description: "Typed Go client for the Rivergate API.", href: "sdk.html", keywords: "golang go sdk client library apierror" },
+  { title: "Kubernetes Operator", description: "Workload identity, RivergateStore and RivergateSecret, delivery and RBAC.", href: "kubernetes.html", keywords: "operator helm crd workload serviceaccount secret sync k8s rbac" },
+  { title: "Deployment", description: "Compose, Helm, configuration reference, scaling and upgrades.", href: "deployment.html", keywords: "docker compose helm postgres redis deploy config environment variables tls ingress upgrade" },
+  { title: "Observability", description: "Prometheus, OpenTelemetry, health checks, alerts and the admin view.", href: "observability.html", keywords: "thoth prometheus opentelemetry otlp metrics traces logs health alerts grafana" },
+  { title: "Backup and recovery", description: "What to back up, restoring with keys, key loss and compromise.", href: "recovery.html", keywords: "backup restore disaster recovery key loss compromise rpo rto" },
+  { title: "Security model", description: "Threats, controls, secure handling and operator responsibilities.", href: "security.html", keywords: "security threat model controls incident response hardening responsibilities" }
 ];
 
 const input = document.querySelector("[data-doc-search]");

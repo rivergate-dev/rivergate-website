@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta name="description" content="Bootstrap administrator, OIDC sign-in with Keycloak, sessions and CSRF, personal API tokens, workload tokens and break-glass recovery." />
+    <link rel="canonical" href="https://rivergate.dev/docs/authentication.html" />
+    <link rel="icon" type="image/svg+xml" href="../rivergate-icon.svg" />
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../theme.css" />
+    <link rel="stylesheet" href="docs.css" />
+    <title>Authentication — Rivergate docs</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to documentation</a>
+    <header class="docs-site-header">
+      <a class="docs-lockup" href="../index.html" aria-label="Rivergate home"><img class="logo-dark" src="../rivergate-lockup.svg" alt="Rivergate" width="142" height="60" /><img class="logo-light" src="../rivergate-lockup-light.svg" alt="" width="142" height="60" /></a>
+      <nav class="docs-header-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="index.html" aria-current="page">Docs</a><a href="https://github.com/rivergate-dev/rivergate" class="docs-github">GitHub <span aria-hidden="true">↗</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></nav>
+    </header>
+    <div class="docs-layout">
+      <nav class="docs-sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Get started</p><a href="index.html">Overview</a><a href="quickstart.html">Quickstart</a><p class="sidebar-label">Concepts</p><a href="concepts.html">Core concepts</a><a href="authentication.html" aria-current="page">Authentication</a><a href="secrets.html">Secrets and access</a><a href="keys.html">Keys and encryption</a><a href="rotation.html">Rotation and credentials</a><a href="audit.html">Audit log</a><p class="sidebar-label">Build</p><a href="api.html">REST API</a><a href="cli.html">Command line</a><a href="sdk.html">Go SDK</a><a href="kubernetes.html">Kubernetes Operator</a><p class="sidebar-label">Operate</p><a href="deployment.html">Deployment</a><a href="observability.html">Observability</a><a href="recovery.html">Backup and recovery</a><p class="sidebar-label">Security</p><a href="security.html">Security model</a></nav>
+      <main class="docs-main" id="main">
+        <p class="breadcrumbs"><a href="../index.html">Rivergate</a> / <a href="index.html">Docs</a> / Concepts / Authentication</p>
+        <h1>Authentication</h1>
+        <p class="lead">How people, tools and workloads prove who they are to Rivergate — and how local access is kept to a minimum.</p>
+        
+<p>Rivergate is not an identity provider. People sign in through an external OIDC provider; Rivergate decides what they may do. A single local bootstrap administrator exists only to set that up, and for tightly bounded recovery.</p>
+<div class="doc-table-wrap"><table>
+<thead><tr><th>Caller</th><th>Credential</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>Person in a browser</td><td>OIDC sign-in, then an HttpOnly session cookie</td><td>The dashboard</td></tr>
+<tr><td>Person's tool or script</td><td>Personal API token</td><td>CLI, SDK, automation</td></tr>
+<tr><td>Kubernetes workload</td><td>Projected ServiceAccount JWT, exchanged for a five-minute token</td><td>The Operator</td></tr>
+<tr><td>Initial setup and recovery</td><td>Local bootstrap password</td><td>One-time setup, time-limited recovery</td></tr>
+</tbody></table></div>
+
+<h2 id="the-bootstrap-administrator">The bootstrap administrator</h2>
+<p>A new installation has no users. An explicit first-run command creates exactly one local system administrator.</p>
+<pre data-lang="sh"><code>make -C rivergate-deployment bootstrap-admin</code></pre>
+<ul>
+<li>The initial password is generated, written once to an owner-only file, and never printed or logged. No default credential ships anywhere.</li>
+<li>Only an Argon2id verifier is stored, with its parameters recorded for later rehashing.</li>
+<li>The account is flagged <code>password_change_required</code>. Until the password is changed it holds a restricted setup session and cannot do administrative work. Changing it revokes that session; sign in again afterwards.</li>
+<li>Login and password endpoints use generic failure responses, bounded request sizes, rate limiting, CSRF protection and durable audit events.</li>
+</ul>
+<p>The bootstrap account is not a user-management system. There is no local registration and no way to add more local users.</p>
+
+<h2 id="oidc-sign-in">OIDC sign-in</h2>
+<p>Normal sign-in uses OpenID Connect Authorization Code flow with PKCE <code>S256</code>. Rivergate validates the issuer, signature, audience, expiry, nonce, state, browser binding and the exact redirect URI before creating a session.</p>
+<h3 id="configure-the-provider">Configure the provider</h3>
+<p>A platform administrator saves the provider once, from the dashboard or through the API:</p>
+<pre data-lang="sh"><code>PUT /auth/oidc/provider
+{
+  "issuer": "https://keycloak.example.com/realms/rivergate",
+  "client_id": "rivergate",
+  "client_secret": "…",
+  "redirect_url": "https://rivergate.example.com/auth/oidc/callback"
+}</code></pre>
+<ul>
+<li>The client secret is encrypted with a data key wrapped by the root key and is never returned by the API. <code>GET /auth/oidc/provider</code> returns non-secret metadata only.</li>
+<li>Provider configuration is versioned and every change is audited.</li>
+<li>OIDC sign-in flow state lives in Redis with a short TTL, is single-use, bound to the browser and encrypted. A Redis outage only interrupts sign-in attempts in flight.</li>
+</ul>
+<h3 id="keycloak-client-settings">Keycloak client settings</h3>
+<ul>
+<li>Client authentication <strong>on</strong>, standard flow <strong>on</strong>, direct access grants <strong>off</strong>.</li>
+<li>The redirect URI registered in Keycloak must exactly match the one Rivergate presents.</li>
+<li>PKCE method <code>S256</code>.</li>
+<li>Callback query strings should be redacted from ingress and access logs.</li>
+</ul>
+
+<h2 id="identity-mapping">Identity mapping</h2>
+<p>Each identity is the exact <code>(issuer, subject)</code> pair. Email is mutable display data and is <strong>never</strong> used to link or grant access — not even a verified email.</p>
+<ul>
+<li>A newly authenticated, unmapped identity has no permissions.</li>
+<li>There is no “first user is admin” rule and no domain-based grant.</li>
+<li>The first OIDC system administrator is granted explicitly by the bootstrap administrator through an audited handoff.</li>
+</ul>
+<pre data-lang="sh"><code>GET  /auth/identities
+POST /auth/identities/{principal}/system-admin
+PUT  /auth/identities/{principal}/status      # {"status":"disabled"} or "active"</code></pre>
+<p>Disabling an identity revokes its Rivergate sessions and API tokens in the same transaction as the audited status change. Re-enabling does not bring them back. Rivergate refuses to disable the last active OIDC system administrator. Changes in your identity provider are <em>not</em> pushed to Rivergate automatically, so disable the identity here when you need revocation to be immediate.</p>
+<div class="doc-callout"><strong>System administrator ≠ secret access</strong><p>The system administrator role manages identities and platform configuration. It grants no permission to read secret values. Secret access always comes from organization or scoped roles.</p></div>
+
+<h2 id="sessions-and-csrf">Sessions and CSRF</h2>
+<ul>
+<li>Session identifiers are opaque and random. PostgreSQL stores only SHA-256 verifiers of the session and CSRF values.</li>
+<li>The session cookie is HttpOnly and <code>SameSite=Lax</code>, and <code>Secure</code> in production.</li>
+<li>Every state-changing browser request must send the value of the <code>rivergate_csrf</code> cookie in an <code>X-CSRF-Token</code> header. Bearer-token requests do not use CSRF.</li>
+<li>Raw OIDC tokens and session values are never stored in PostgreSQL, Redis, logs, URLs or telemetry.</li>
+</ul>
+
+<h2 id="personal-api-tokens">Personal API tokens</h2>
+<p>CLI and SDK calls use personal API tokens.</p>
+<ul>
+<li>A token belongs to its owner and has <strong>no permissions of its own</strong>. It inherits the owner's current memberships and policies, so it can never do more than the person can.</li>
+<li>Tokens are random, shown once, stored only as SHA-256 verifiers, and expire within 90 days.</li>
+<li>Issue and revoke operations are audited, and are only allowed from the owning browser session with CSRF validation.</li>
+<li>Removing a membership or policy takes effect on the token's next request.</li>
+</ul>
+<p>The step-by-step procedure is in <a href="api.html#create-a-personal-token">REST API</a>.</p>
+
+<h2 id="workload-tokens">Workload tokens</h2>
+<p>Kubernetes workloads authenticate with a projected ServiceAccount JWT that Rivergate validates directly against an administrator-configured issuer and JWKS. It is exchanged for an opaque token valid for five minutes, returned only after the exchange is audited. See <a href="kubernetes.html#workload-identity">Kubernetes Operator</a>.</p>
+
+<h2 id="break-glass-recovery">Break-glass recovery</h2>
+<p>After the OIDC handoff, local password login is disabled. It stays off — even if your identity provider is down — until an operator deliberately turns it on from the trusted host.</p>
+<pre data-lang="sh"><code>make -C rivergate recovery-activate      # default 15 minutes
+make -C rivergate recovery-deactivate</code></pre>
+<ul>
+<li>Activation is an out-of-band CLI action against the Rivergate host and database. It is available only after an OIDC identity holds system-admin access.</li>
+<li>The default window is <strong>15 minutes</strong>; you may choose a shorter duration; <strong>one hour</strong> is the hard maximum. Expiry uses PostgreSQL time and is enforced by every API instance.</li>
+<li>Activation requires a new local password change and revokes earlier local sessions.</li>
+<li>Activation, each recovery login and deactivation are durably audited. A login is audited before a session is issued.</li>
+<li>Login stops automatically at expiry. Deactivation revokes local sessions and API tokens and is allowed after expiry. A new activation is blocked until the previous one is closed.</li>
+<li>The <code>--operator</code> label on activation is self-reported. Protect access to the operator host and the database.</li>
+<li>Recovery grants no authorization bypass: the bootstrap account still has no tenant or secret access.</li>
+</ul>
+<p>After a recovery, review the audit log, rotate the bootstrap credential, and confirm OIDC administration is healthy again.</p>
+
+        <div class="doc-pagination"><a href="concepts.html"><span>Previous</span><strong>← Core concepts</strong></a><a class="next" href="secrets.html"><span>Next</span><strong>Secrets and access →</strong></a></div>
+      </main>
+    </div>
+    <footer class="rg-footer">
+  <div class="rg-footer-inner">
+    <div class="rg-foot-brand">
+      <a class="brand" href="../index.html" aria-label="Rivergate home"><img class="logo-dark" src="../rivergate-lockup.svg" alt="Rivergate" width="112" height="47" /><img class="logo-light" src="../rivergate-lockup-light.svg" alt="" width="112" height="47" /></a>
+      <p>Open-source secrets management and observability for your own infrastructure.</p>
+      <a class="rg-foot-cta" href="quickstart.html">Run it locally <span aria-hidden="true">→</span></a>
+    </div>
+    <nav class="rg-foot-cols" aria-label="Footer">
+      <div><h4>Product</h4><a href="../index.html#anubis">Anubis</a><a href="../index.html#thoth">Thoth</a><a href="../index.html#deliver">Integrations</a></div>
+      <div><h4>Documentation</h4><a href="quickstart.html">Quickstart</a><a href="concepts.html">Core concepts</a><a href="api.html">REST API</a><a href="kubernetes.html">Kubernetes Operator</a><a href="deployment.html">Deployment</a><a href="security.html">Security model</a></div>
+      <div><h4>Repositories</h4><a href="https://github.com/rivergate-dev/rivergate">Core platform ↗</a><a href="https://github.com/rivergate-dev/rivergate-cli">CLI ↗</a><a href="https://github.com/rivergate-dev/rivergate-sdk-go">Go SDK ↗</a><a href="https://github.com/rivergate-dev/rivergate-operator">Operator ↗</a><a href="https://github.com/rivergate-dev/rivergate-helm">Helm charts ↗</a><a href="https://github.com/rivergate-dev/rivergate-deployment">Deployment ↗</a></div>
+    </nav>
+  </div>
+  <div class="rg-footer-bar"><span>© 2026 Rivergate</span><span>Released under the Apache-2.0 license</span><a href="#top" class="rg-top">Back to top ↑</a></div>
+</footer>
+    <script src="docs.js" defer></script>
+  </body>
+</html>

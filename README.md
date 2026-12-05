@@ -5,7 +5,7 @@ This repository contains the public Rivergate home website at [rivergate.dev](ht
 ## Pages
 
 - `index.html`: one-page overview of ANUBIS (secrets and key management) and THOTH (observability), integrations, and the Helm/Operator workflow.
-- `docs/`: searchable guides: quickstart, concepts, security, API/SDK/CLI, Kubernetes, deployment, observability.
+- `docs/`: searchable documentation with 16 guides: quickstart, core concepts, authentication, secrets and access, keys and encryption, rotation, audit, REST API, CLI, Go SDK, Kubernetes Operator, deployment, observability, backup and recovery, and the security model. `docs.js` adds the on-page table of contents, heading anchors and copy buttons.
 - `404.html`: branded not-found page.
 
 ## Preview
@@ -17,5 +17,5 @@ Serve this directory with any static HTTP server (pages use root-absolute paths 
 - `theme.css` and `theme.js`: shared light/dark design tokens and the theme toggle (light by default, remembers the choice; `?theme=light|dark` forces one for testing).
 - `styles.css` (home and 404) and `docs/docs.css`: page styles.
 - `rivergate-icon.svg`, `rivergate-lockup.svg` (for dark theme) and `rivergate-lockup-light.svg` (for light theme): icon and full logo.
-- `docs/search.js`: local documentation search; it sends no queries to a remote service.
+- `docs/search.js`: local documentation search; it sends no queries to a remote service. Add a page to its `docs` list when you add a guide.
 - `robots.txt` and `sitemap.xml`: crawler hints and public page index.
