@@ -2,13 +2,10 @@ const docs = [
   { title: "Quickstart", description: "Run Rivergate locally with Docker Compose.", href: "quickstart.html", keywords: "install local development compose dashboard api" },
   { title: "Platform concepts", description: "Understand organizations, projects, environments, and secret versions.", href: "concepts.html", keywords: "tenancy hierarchy anubis secrets thoth architecture" },
   { title: "Security model", description: "Identity, authorization, encryption, audit, and current review status.", href: "security.html", keywords: "oidc cryptography key audit access policy security" },
-  { title: "API and Go SDK", description: "Use the versioned REST API and official Go client.", href: "api.html", keywords: "openapi tokens sdk http rest" },
-  { title: "Command line", description: "Sign in to the Rivergate CLI and manage scoped resources.", href: "cli.html", keywords: "terminal cli rivergate auth secret get" },
+  { title: "API, SDK and CLI", description: "Use the versioned REST API and official Go client.", href: "api.html", keywords: "openapi tokens sdk http rest cli terminal command line" },
   { title: "Kubernetes Operator", description: "Connect Kubernetes workloads using scoped identity.", href: "kubernetes.html", keywords: "operator helm crd workload serviceaccount secret" },
   { title: "Deployment", description: "Choose local Compose or the application Helm chart.", href: "deployment.html", keywords: "docker compose helm postgres redis deploy" },
-  { title: "THOTH observability", description: "Metrics, OTLP, health signals, and integration boundaries.", href: "observability.html", keywords: "thoth prometheus opentelemetry logs traces metrics" },
-  { title: "Roadmap", description: "See implemented scope, open verification, and future work.", href: "roadmap.html", keywords: "status phases future production review" },
-  { title: "Contributing", description: "Find the right repository and propose a change.", href: "../contributing.html", keywords: "community contribute issues pull requests code" }
+  { title: "THOTH observability", description: "Metrics, OTLP, health signals, and integration boundaries.", href: "observability.html", keywords: "thoth prometheus opentelemetry logs traces metrics" }
 ];
 
 const input = document.querySelector("[data-doc-search]");

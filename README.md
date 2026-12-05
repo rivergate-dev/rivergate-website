@@ -4,9 +4,8 @@ This repository contains the public Rivergate home website at [rivergate.dev](ht
 
 ## Pages
 
-- `index.html`: product overview, architecture, integrations, FAQ, roadmap status, and links to the project repositories.
-- `docs/`: searchable guide hub and product, API, CLI, Kubernetes, deployment, security, and observability documentation.
-- `about.html` and `contributing.html`: project context and contribution paths.
+- `index.html`: one-page overview of ANUBIS (secrets and key management) and THOTH (observability), integrations, and the Helm/Operator workflow.
+- `docs/`: searchable guides: quickstart, concepts, security, API/SDK/CLI, Kubernetes, deployment, observability.
 - `404.html`: branded not-found page.
 
 ## Preview
@@ -15,10 +14,8 @@ Serve this directory with any static HTTP server (pages use root-absolute paths 
 
 ## Source files
 
-- `styles.css` and `docs/docs.css`: public home and documentation styles.
-- `rivergate-icon.svg` and `rivergate-lockup.svg`: the Rivergate cube-lock icon and full logo.
-- `rivergate-logo-template.html`: source brand direction and palette.
+- `theme.css` and `theme.js`: shared light/dark design tokens and the theme toggle (light by default, remembers the choice; `?theme=light|dark` forces one for testing).
+- `styles.css` (home and 404) and `docs/docs.css`: page styles.
+- `rivergate-icon.svg`, `rivergate-lockup.svg` (for dark theme) and `rivergate-lockup-light.svg` (for light theme): icon and full logo.
 - `docs/search.js`: local documentation search; it sends no queries to a remote service.
 - `robots.txt` and `sitemap.xml`: crawler hints and public page index.
-
-The site summarizes implemented capabilities and links deeper operational detail to its source repositories. Rivergate is in active development; manual verification, live integration exercises, and independent security review remain open. It does not advertise future-only modules or a customer-facing KMS API as available features.
