@@ -1,8 +1,8 @@
 /* Shared design tokens + theme toggle. Dark = black + lemon; light = white + lime via [data-theme="light"].
-   --violet is kept only as the THOTH product color (matches the logo). */
+   --violet is the THOTH accent (leaf green); --accent is the ANUBIS/brand lemon-lime. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #090909;
+  --bg: #080a05;
   --surface: #121211;
   --surface-2: #1b1b19;
   --hover: rgba(255, 255, 255, .045);
@@ -10,13 +10,13 @@
   --muted: #a9aa9c;
   --dim: #84857a;
   --line: rgba(220, 225, 190, .15);
-  --accent: #dcf53c;
+  --accent: #d6ff3a;
   --accent-hover: #eaff6b;
   --accent-ink: #0b0d02;
   --accent-text: #dcf53c;
   --accent-soft: rgba(220, 245, 60, .1);
-  --violet: #9a90ff;
-  --violet-soft: rgba(143, 132, 255, .1);
+  --violet: #5fe39a;
+  --violet-soft: rgba(95, 227, 154, .1);
   --amber: #e3b341;
   --grad-a: #fff9c9;
   --grad-b: #dcf53c;
@@ -30,7 +30,7 @@
 }
 :root, :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #fbfcf6;
+  --bg: #fcfef6;
   --surface: #ffffff;
   --surface-2: #f3f5e9;
   --hover: rgba(40, 55, 0, .05);
@@ -43,12 +43,12 @@
   --accent-ink: #11140a;
   --accent-text: #466400;
   --accent-soft: rgba(160, 205, 20, .14);
-  --violet: #5a49d6;
-  --violet-soft: rgba(90, 73, 214, .08);
+  --violet: #12804a;
+  --violet-soft: rgba(18, 128, 74, .08);
   --amber: #8f5f00;
   --grad-a: #3b5200;
   --grad-b: #6a9a00;
-  --header-bg: rgba(251, 252, 246, .8);
+  --header-bg: rgba(252, 254, 246, .8);
   --glow-a: rgba(198, 241, 53, .26);
   --glow-b: rgba(160, 205, 20, .16);
   --grid: rgba(60, 75, 10, .07);
