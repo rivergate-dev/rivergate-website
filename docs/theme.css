@@ -1,59 +1,60 @@
-/* Shared design tokens + theme toggle. Dark is the default; light via [data-theme="light"]. */
+/* Shared design tokens + theme toggle. Dark = black + lemon; light = white + lime via [data-theme="light"].
+   --violet is kept only as the THOTH product color (matches the logo). */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #070b14;
-  --surface: #0e1522;
-  --surface-2: #131c2c;
+  --bg: #090909;
+  --surface: #121211;
+  --surface-2: #1b1b19;
   --hover: rgba(255, 255, 255, .045);
-  --text: #f2f5fb;
-  --muted: #9aa9bf;
-  --dim: #71829b;
-  --line: rgba(130, 150, 182, .2);
-  --accent: #35c6a3;
-  --accent-hover: #67d9b7;
-  --accent-ink: #06130f;
-  --accent-text: #35c6a3;
-  --accent-soft: rgba(53, 198, 163, .1);
+  --text: #f6f7ee;
+  --muted: #a9aa9c;
+  --dim: #84857a;
+  --line: rgba(220, 225, 190, .15);
+  --accent: #dcf53c;
+  --accent-hover: #eaff6b;
+  --accent-ink: #0b0d02;
+  --accent-text: #dcf53c;
+  --accent-soft: rgba(220, 245, 60, .1);
   --violet: #9a90ff;
   --violet-soft: rgba(143, 132, 255, .1);
   --amber: #e3b341;
-  --grad-a: #fff1d6;
-  --grad-b: #d9ccff;
-  --header-bg: rgba(7, 11, 20, .72);
-  --glow-a: rgba(53, 198, 163, .14);
-  --glow-b: rgba(102, 87, 217, .24);
-  --grid: rgba(130, 150, 182, .08);
-  --shadow: 0 30px 70px rgba(0, 0, 0, .4);
-  --code-bg: #05070d;
-  --code-text: #dfe6f0;
+  --grad-a: #fff9c9;
+  --grad-b: #dcf53c;
+  --header-bg: rgba(9, 9, 9, .74);
+  --glow-a: rgba(220, 245, 60, .12);
+  --glow-b: rgba(150, 180, 20, .16);
+  --grid: rgba(220, 225, 190, .07);
+  --shadow: 0 30px 70px rgba(0, 0, 0, .45);
+  --code-bg: #060606;
+  --code-text: #e8ecd8;
 }
 :root, :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f5f7fb;
+  --bg: #fbfcf6;
   --surface: #ffffff;
-  --surface-2: #f0f3f9;
-  --hover: rgba(15, 30, 60, .045);
-  --text: #0b1220;
-  --muted: #45546b;
-  --dim: #66758c;
-  --line: rgba(20, 35, 64, .13);
-  --accent: #14b08e;
-  --accent-hover: #0f9a7b;
-  --accent-ink: #03201a;
-  --accent-text: #08785f;
-  --accent-soft: rgba(20, 176, 142, .1);
+  --surface-2: #f3f5e9;
+  --hover: rgba(40, 55, 0, .05);
+  --text: #11140a;
+  --muted: #4b5238;
+  --dim: #667050;
+  --line: rgba(60, 75, 10, .15);
+  --accent: #c6f135;
+  --accent-hover: #b4e01c;
+  --accent-ink: #11140a;
+  --accent-text: #466400;
+  --accent-soft: rgba(160, 205, 20, .14);
   --violet: #5a49d6;
   --violet-soft: rgba(90, 73, 214, .08);
-  --amber: #b7791f;
-  --grad-a: #5a49d6;
-  --grad-b: #0a8a6d;
-  --header-bg: rgba(245, 247, 251, .78);
-  --glow-a: rgba(20, 176, 142, .16);
-  --glow-b: rgba(90, 73, 214, .16);
-  --grid: rgba(20, 35, 64, .07);
-  --shadow: 0 24px 60px rgba(30, 45, 80, .13);
-  --code-bg: #0b1220;
-  --code-text: #dfe6f0;
+  --amber: #8f5f00;
+  --grad-a: #3b5200;
+  --grad-b: #6a9a00;
+  --header-bg: rgba(251, 252, 246, .8);
+  --glow-a: rgba(198, 241, 53, .26);
+  --glow-b: rgba(160, 205, 20, .16);
+  --grid: rgba(60, 75, 10, .07);
+  --shadow: 0 24px 60px rgba(40, 55, 0, .13);
+  --code-bg: #0b0d08;
+  --code-text: #e8ecd8;
 }
 
 body { background: var(--bg); color: var(--text); transition: background .25s ease, color .25s ease; }
