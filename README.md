@@ -1,13 +1,24 @@
 # Rivergate public website
 
-This repository contains the public Rivergate website at [rivergate.dev](https://rivergate.dev). It is a standalone static site and is separate from the [authenticated product dashboard](https://github.com/rivergate-dev/rivergate/tree/main/dashboard) in the core repository.
+This repository contains the public Rivergate home website at [rivergate.dev](https://rivergate.dev). It is a standalone static site, separate from the authenticated product dashboard in the [core application](https://github.com/rivergate-dev/rivergate/tree/main/dashboard).
+
+## Pages
+
+- `index.html`: product overview, architecture, integrations, FAQ, roadmap status, and links to the project repositories.
+- `docs/`: searchable guide hub and product, API, CLI, Kubernetes, deployment, security, and observability documentation.
+- `about.html` and `contributing.html`: project context and contribution paths.
+- `404.html`: branded not-found page.
 
 ## Preview
 
-Open `index.html` directly or serve this directory with any static HTTP server. There is no JavaScript build step or dependency installation. The site source is `index.html`, `styles.css`, and `mark.svg`.
+Open `index.html` directly or serve this directory with any static HTTP server. For example, run `python3 -m http.server 8000` from this directory and visit `http://127.0.0.1:8000`. There is no JavaScript build step or dependency installation.
 
-## Content
+## Source files
 
-The site introduces the Rivergate platform, its ANUBIS secrets and THOTH observability capabilities, the project repository layout, and the security model. It links to the [product roadmap](https://github.com/rivergate-dev/rivergate/blob/main/docs/product-roadmap.md) and describes the project as being in active development, with manual verification and independent security review still in progress.
+- `styles.css` and `docs/docs.css`: public home and documentation styles.
+- `rivergate-icon.svg` and `rivergate-lockup.svg`: the Rivergate cube-lock icon and full logo.
+- `rivergate-logo-template.html`: source brand direction and palette.
+- `docs/search.js`: local documentation search; it sends no queries to a remote service.
+- `robots.txt` and `sitemap.xml`: crawler hints and public page index.
 
-The website does not advertise future modules or capabilities that are not implemented in the current project.
+The site summarizes implemented capabilities and links deeper operational detail to its source repositories. Rivergate is in active development; manual verification, live integration exercises, and independent security review remain open. It does not advertise future-only modules or a customer-facing KMS API as available features.

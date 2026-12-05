@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#080d17" />
+    <meta name="description" content="Learn Rivergate's tenant model, policy boundaries, secret versions, and platform capabilities." />
+    <link rel="canonical" href="https://rivergate.dev/docs/concepts.html" /><link rel="icon" type="image/svg+xml" href="/rivergate-icon.svg" /><link rel="stylesheet" href="/docs/docs.css" />
+    <title>Core concepts — Rivergate docs</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to documentation</a><header class="docs-site-header"><a class="docs-lockup" href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="142" height="60" /></a><nav class="docs-header-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/docs/">Docs</a><a href="https://github.com/rivergate-dev/rivergate" class="docs-github">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+    <div class="docs-layout">
+      <nav class="docs-sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Start here</p><a href="/docs/">Documentation home</a><a href="/docs/quickstart.html">Quickstart</a><p class="sidebar-label">Platform</p><a href="/docs/concepts.html" aria-current="page">Core concepts</a><a href="/docs/security.html">Security model</a><a href="/docs/roadmap.html">Roadmap and status</a><p class="sidebar-label">Build and integrate</p><a href="/docs/api.html">REST API and Go SDK</a><a href="/docs/cli.html">Command line</a><a href="/docs/kubernetes.html">Kubernetes Operator</a><p class="sidebar-label">Run Rivergate</p><a href="/docs/deployment.html">Deployment</a><a href="/docs/observability.html">THOTH observability</a></nav>
+      <main class="docs-main" id="main">
+        <p class="breadcrumbs"><a href="/docs/">Documentation</a> / Platform / Core concepts</p>
+        <h1>Core concepts.</h1>
+        <p class="lead">Rivergate is a self-hosted platform for organizing secrets, applying explicit access policies, and delivering authorized values to clients and workloads.</p>
+        <h2>One deployment, many tenants</h2>
+        <p>A Rivergate deployment can host multiple organizations. An organization is the tenant boundary: it owns members, policies, audit scope, projects, and its cryptographic boundary. A project represents an application or product. Projects contain environments; environments contain secrets and their immutable versions.</p>
+        <div class="doc-table-wrap"><table><thead><tr><th>Resource</th><th>What it represents</th><th>Owns or contains</th></tr></thead><tbody><tr><td>Organization</td><td>Tenant and authorization boundary</td><td>Members, policies, projects, audit scope</td></tr><tr><td>Project</td><td>An application or product within an organization</td><td>Environments</td></tr><tr><td>Environment</td><td>A deployment context such as staging or production</td><td>Secrets</td></tr><tr><td>Secret</td><td>A named value managed within an environment</td><td>Immutable encrypted versions</td></tr></tbody></table></div>
+        <h2>Identity is separate from authorization</h2>
+        <p>OIDC establishes a human identity using its exact issuer and subject. Rivergate separately maps that identity to organization memberships, roles, and policies. The identity provider is not the tenant boundary: one OIDC realm may serve people in multiple Rivergate organizations, each with independent access rules.</p>
+        <p>Rivergate also supports machine principals for configured Kubernetes workload identity. A machine membership alone grants no actions; a narrowly scoped policy must authorize the requested secret.</p>
+        <h2>Secret values and versions</h2>
+        <p>Secret metadata and secret values are separate. Listing secrets or version history returns metadata only. An explicit authorized read returns a value, and Rivergate commits its durable audit event before returning that value. If that audit transaction fails, the read fails closed.</p>
+        <p>Versions are immutable. Updating a value creates a new version; rolling back also creates a new version from the selected historical value. Soft deletion and historical retrieval are supported. Retention enforcement and purge workflows are later work.</p>
+        <h2>ANUBIS and THOTH</h2>
+        <div class="doc-cards"><div class="doc-card"><span class="card-kicker">Secrets and internal key management</span><strong>ANUBIS</strong><p>Tenant-scoped secret storage, encrypted versions, explicit policy checks, and auditable retrieval.</p></div><div class="doc-card"><span class="card-kicker">Operational observability</span><strong>THOTH</strong><p>Service, dependency, pool, worker, and telemetry signals. It is separate from the durable security audit.</p></div></div>
+        <div class="doc-callout warning"><strong>Scope note</strong><p>ANUBIS uses internal key management to protect Rivergate's stored secrets. A customer-facing KMS API is not available. HORUS certificate lifecycle and OSIRIS compliance integrations are future-only roadmap ideas.</p></div>
+        <p>For architecture detail, see the <a href="https://github.com/rivergate-dev/rivergate/blob/main/docs/architecture/overview.md">architecture overview</a>, <a href="https://github.com/rivergate-dev/rivergate/blob/main/docs/architecture/secrets-api.md">secrets API contract</a>, and <a href="/docs/security.html">security model</a>.</p>
+        <div class="doc-pagination"><a href="/docs/quickstart.html"><span>Previous</span><strong>← Quickstart</strong></a><a href="/docs/security.html"><span>Next</span><strong>Security model →</strong></a></div>
+      </main>
+    </div>
+    <footer class="docs-footer"><a href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="118" height="50" /></a><span>Open-source secrets management, built in the open.</span><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contributing.html">Contributing</a><a href="https://github.com/rivergate-dev/rivergate">GitHub ↗</a></nav></footer>
+  </body>
+</html>

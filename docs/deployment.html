@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#080d17" /><meta name="description" content="Choose a Rivergate deployment path: local Docker Compose development or Helm charts." /><link rel="canonical" href="https://rivergate.dev/docs/deployment.html" /><link rel="icon" type="image/svg+xml" href="/rivergate-icon.svg" /><link rel="stylesheet" href="/docs/docs.css" /><title>Deployment — Rivergate docs</title></head>
+  <body>
+    <a class="skip-link" href="#main">Skip to documentation</a><header class="docs-site-header"><a class="docs-lockup" href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="142" height="60" /></a><nav class="docs-header-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/docs/">Docs</a><a href="https://github.com/rivergate-dev/rivergate-deployment" class="docs-github">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+    <div class="docs-layout">
+      <nav class="docs-sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Start here</p><a href="/docs/">Documentation home</a><a href="/docs/quickstart.html">Quickstart</a><p class="sidebar-label">Platform</p><a href="/docs/concepts.html">Core concepts</a><a href="/docs/security.html">Security model</a><a href="/docs/roadmap.html">Roadmap and status</a><p class="sidebar-label">Build and integrate</p><a href="/docs/api.html">REST API and Go SDK</a><a href="/docs/cli.html">Command line</a><a href="/docs/kubernetes.html">Kubernetes Operator</a><p class="sidebar-label">Run Rivergate</p><a href="/docs/deployment.html" aria-current="page">Deployment</a><a href="/docs/observability.html">THOTH observability</a></nav>
+      <main class="docs-main" id="main">
+        <p class="breadcrumbs"><a href="/docs/">Documentation</a> / Run Rivergate / Deployment</p>
+        <h1>Run Rivergate your way.</h1>
+        <p class="lead">Rivergate is self-hosted. The repository set includes a local Docker Compose development stack and Helm charts for Kubernetes deployments.</p>
+        <div class="doc-callout warning"><strong>Deployment is not a production guarantee</strong><p>Application charts are implemented, but live cluster install, upgrade, recovery, HA/scaling, backup/restore, and independent security/performance review remain release work. Review the <a href="/docs/roadmap.html">roadmap</a> before planning production adoption.</p></div>
+        <h2>Local Compose development</h2>
+        <p>The Compose stack is intended for development and disposable local verification. It starts the API, worker, PostgreSQL, Redis, and authenticated dashboard. Ports are bound to loopback.</p>
+        <pre><code>make -C rivergate-deployment up</code></pre>
+        <p>On a fresh workspace the target creates ignored local credential and key files. Bootstrap the first administrator separately with <code>make -C rivergate-deployment bootstrap-admin</code>. Read the <a href="/docs/quickstart.html">quickstart</a> and the canonical <a href="https://github.com/rivergate-dev/rivergate-deployment/blob/main/docs/operations/development.md">development operations guide</a> before resetting persistent volumes.</p>
+        <h2>Helm charts</h2>
+        <p>The <code>rivergate</code> chart deploys the API, worker, migration job, and authenticated dashboard. PostgreSQL and Redis are provisioned externally. The <code>rivergate-operator</code> chart deploys the namespaced workload Operator and its CRDs and RBAC.</p>
+        <p>Both charts are maintained in the separate <a href="https://github.com/rivergate-dev/rivergate-helm">rivergate-helm</a> repository. Chart values, prerequisites, templates, and limitations are documented in that repository. The Operator's separate setup and trust requirements are in <a href="https://github.com/rivergate-dev/rivergate-operator">rivergate-operator</a>.</p>
+        <p>From a clone of the charts repository, lint and render the application chart before considering an install:</p>
+        <pre><code>helm lint charts/rivergate<br />helm template rivergate charts/rivergate --namespace rivergate</code></pre>
+        <p>The Operator chart is separate and requires the Rivergate API origin and workload identity configuration:</p>
+        <pre><code>helm lint charts/rivergate-operator<br />helm template rivergate-operator charts/rivergate-operator --namespace rivergate-sync --set rivergate.serverURL=https://rivergate.example.com</code></pre>
+        <p>Rendering confirms the chart templates; it does not verify a live cluster installation, identity exchange, or recovery. Read the application chart's <a href="https://github.com/rivergate-dev/rivergate-helm/blob/main/charts/rivergate/README.md">configuration and limitations</a> before applying rendered manifests.</p>
+        <h2>Plan your operating boundary</h2>
+        <ul><li>Protect root key material separately from PostgreSQL and Redis data.</li><li>Use verified database TLS for deployed environments.</li><li>Plan key backups and recovery before storing real credentials.</li><li>Keep metrics listeners private and restrict access to approved scrapers.</li><li>Review namespace access and Kubernetes encryption if you enable workload delivery.</li><li>Validate backups, restore procedures, upgrades, and recovery with your own infrastructure.</li></ul>
+        <p>For architecture and supported files, see the <a href="https://github.com/rivergate-dev/rivergate-deployment">deployment repository</a> and <a href="https://github.com/rivergate-dev/rivergate-helm">Helm chart repository</a>.</p>
+        <div class="doc-pagination"><a href="/docs/kubernetes.html"><span>Previous</span><strong>← Kubernetes Operator</strong></a><a href="/docs/observability.html"><span>Next</span><strong>THOTH observability →</strong></a></div>
+      </main>
+    </div>
+    <footer class="docs-footer"><a href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="118" height="50" /></a><span>Open-source secrets management, built in the open.</span><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contributing.html">Contributing</a><a href="https://github.com/rivergate-dev/rivergate-helm">Helm repo ↗</a></nav></footer>
+  </body>
+</html>

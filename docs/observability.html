@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#080d17" /><meta name="description" content="Configure Rivergate THOTH operational telemetry through private Prometheus endpoints and optional OTLP export." /><link rel="canonical" href="https://rivergate.dev/docs/observability.html" /><link rel="icon" type="image/svg+xml" href="/rivergate-icon.svg" /><link rel="stylesheet" href="/docs/docs.css" /><title>THOTH observability — Rivergate docs</title></head>
+  <body>
+    <a class="skip-link" href="#main">Skip to documentation</a><header class="docs-site-header"><a class="docs-lockup" href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="142" height="60" /></a><nav class="docs-header-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/docs/">Docs</a><a href="https://github.com/rivergate-dev/rivergate" class="docs-github">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+    <div class="docs-layout">
+      <nav class="docs-sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Start here</p><a href="/docs/">Documentation home</a><a href="/docs/quickstart.html">Quickstart</a><p class="sidebar-label">Platform</p><a href="/docs/concepts.html">Core concepts</a><a href="/docs/security.html">Security model</a><a href="/docs/roadmap.html">Roadmap and status</a><p class="sidebar-label">Build and integrate</p><a href="/docs/api.html">REST API and Go SDK</a><a href="/docs/cli.html">Command line</a><a href="/docs/kubernetes.html">Kubernetes Operator</a><p class="sidebar-label">Run Rivergate</p><a href="/docs/deployment.html">Deployment</a><a href="/docs/observability.html" aria-current="page">THOTH observability</a></nav>
+      <main class="docs-main" id="main">
+        <p class="breadcrumbs"><a href="/docs/">Documentation</a> / Run Rivergate / THOTH</p>
+        <h1>Observe Rivergate with THOTH.</h1>
+        <p class="lead">THOTH is Rivergate's operational telemetry surface. It reports real service, dependency, pool, and worker signals and stays separate from durable security audit data.</p>
+        <h2>Supported integrations</h2>
+        <div class="doc-table-wrap"><table><thead><tr><th>Signal path</th><th>Interface</th><th>Boundary</th></tr></thead><tbody><tr><td>Metrics scrape</td><td>Prometheus-compatible <code>/metrics</code></td><td>Private listener; not exposed on the local Compose host</td></tr><tr><td>OpenTelemetry</td><td>Optional OTLP/HTTP logs, metrics, and traces</td><td>Use supported endpoint and header configuration</td></tr><tr><td>Container logs</td><td>Structured stdout</td><td>Use a separately configured log collector</td></tr></tbody></table></div>
+        <p>Rivergate does not bundle Prometheus, Grafana, an OpenTelemetry Collector, notification delivery, or historical telemetry storage. Prometheus rule examples are provided by the deployment repository; configure Alertmanager separately if you need notifications.</p>
+        <h2>What is measured</h2>
+        <ul><li>API and worker HTTP request counts, latency, and active requests.</li><li>PostgreSQL and Redis operation categories, errors, duration, and pool state.</li><li>Worker batch runs, failures, durations, and aggregate rotation or lease state.</li><li>Process health and dependency readiness.</li></ul>
+        <p>Some totals and outcomes are process-lifetime values and reset after a restart. The native THOTH administration view shows current health and operational measurements; it is not a historical incident timeline.</p>
+        <h2>Protect the telemetry boundary</h2>
+        <p>Metrics use bounded labels and avoid tenant, principal, secret, provider, lease, and credential identifiers. Telemetry does not include secret values, private keys, credentials, or request bodies. Metrics endpoints are unauthenticated: bind them to private networks and restrict scrape access.</p>
+        <p>Telemetry delivery failure is logged generically and does not make a secret read succeed if its required audit write fails. Audit remains its own durable data path.</p>
+        <div class="doc-callout warning"><strong>Operational smoke remains open</strong><p>Automated checks and Compose configuration validation were reported passing, but local end-to-end telemetry review remains pending. See the <a href="/docs/roadmap.html">current roadmap</a> and the detailed <a href="https://github.com/rivergate-dev/rivergate-deployment/blob/main/docs/operations/phase-8-observability.md">THOTH verification guide</a>.</p></div>
+        <p>Read the <a href="https://github.com/rivergate-dev/rivergate/blob/main/docs/architecture/observability.md">observability architecture</a> for exporter configuration, alert semantics, metrics, and deliberate limitations.</p>
+        <div class="doc-pagination"><a href="/docs/deployment.html"><span>Previous</span><strong>← Deployment</strong></a><a href="/docs/roadmap.html"><span>Next</span><strong>Roadmap and status →</strong></a></div>
+      </main>
+    </div>
+    <footer class="docs-footer"><a href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="118" height="50" /></a><span>Open-source secrets management, built in the open.</span><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contributing.html">Contributing</a><a href="https://github.com/rivergate-dev/rivergate-deployment">Deployment repo ↗</a></nav></footer>
+  </body>
+</html>

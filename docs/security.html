@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#080d17" />
+    <meta name="description" content="Rivergate security overview: OIDC identity, tenant authorization, encryption, audit, workload identity, and current review status." />
+    <link rel="canonical" href="https://rivergate.dev/docs/security.html" /><link rel="icon" type="image/svg+xml" href="/rivergate-icon.svg" /><link rel="stylesheet" href="/docs/docs.css" />
+    <title>Security model — Rivergate docs</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to documentation</a><header class="docs-site-header"><a class="docs-lockup" href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="142" height="60" /></a><nav class="docs-header-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/docs/">Docs</a><a href="https://github.com/rivergate-dev/rivergate" class="docs-github">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+    <div class="docs-layout">
+      <nav class="docs-sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Start here</p><a href="/docs/">Documentation home</a><a href="/docs/quickstart.html">Quickstart</a><p class="sidebar-label">Platform</p><a href="/docs/concepts.html">Core concepts</a><a href="/docs/security.html" aria-current="page">Security model</a><a href="/docs/roadmap.html">Roadmap and status</a><p class="sidebar-label">Build and integrate</p><a href="/docs/api.html">REST API and Go SDK</a><a href="/docs/cli.html">Command line</a><a href="/docs/kubernetes.html">Kubernetes Operator</a><p class="sidebar-label">Run Rivergate</p><a href="/docs/deployment.html">Deployment</a><a href="/docs/observability.html">THOTH observability</a></nav>
+      <main class="docs-main" id="main">
+        <p class="breadcrumbs"><a href="/docs/">Documentation</a> / Platform / Security</p>
+        <h1>Security model.</h1>
+        <p class="lead">Rivergate keeps authentication, tenant authorization, encryption, and audit responsibilities explicit. This page describes the implemented design and the verification that is still outstanding.</p>
+        <div class="doc-callout warning"><strong>Security review is not complete</strong><p>Manual bootstrap, OIDC, recovery, rotation, and workload-delivery exercises remain open in the current roadmap. Independent security review and findings closure are also outstanding. Do not treat this documentation as a certification or production-readiness statement.</p></div>
+        <h2>Human identity and tenant authorization</h2>
+        <p>Humans sign in through an administrator-configured OIDC provider. Rivergate identifies a human by the exact issuer and subject pair, then evaluates Rivergate organization membership, roles, and policies on protected requests. OIDC groups, email addresses, and frontend claims do not replace backend authorization.</p>
+        <p>Local password access is used for first-run administrator bootstrap and is disabled after OIDC administrator verification. Out-of-band recovery requires explicit activation, defaults to 15 minutes, and cannot exceed one hour. The bootstrap and recovery browser flow still needs manual verification.</p>
+        <h2>Encryption and key custody</h2>
+        <p>Secret versions use AES-256-GCM envelope encryption with canonical additional authenticated data. A tenant-aware hierarchy wraps data-encryption keys through project and organization key material. The local provider keeps root key files outside PostgreSQL and Redis; losing or mismatching required key material prevents key unwrap.</p>
+        <p>Root key material is not stored in the database. External KMS or HSM adapters are not implemented. Operators are responsible for protecting and backing up configured key-provider material separately from database backups.</p>
+        <h2>Audit-gated reads</h2>
+        <p>Security events are recorded as append-only, hash-chained audit data with signed checkpoints. Rivergate commits an audit event before it returns a secret value. If the durable audit write fails, the value read fails closed. Telemetry exporters do not replace or participate in audit durability.</p>
+        <p>External checkpoint export and WORM retention are not currently provided. Preserve signing keys and follow the documented rotation and recovery procedures when operating a deployment.</p>
+        <h2>API and client credentials</h2>
+        <p>Personal API tokens are principal-bound, shown once, stored server-side only as SHA-256 verifiers, immediately revocable, and expire within 90 days. They inherit current Rivergate memberships and policies; they do not have independent permissions. Use HTTPS for deployed instances. Do not put secret values or tokens in command arguments, URLs, logs, source control, or telemetry.</p>
+        <h2>Kubernetes delivery boundary</h2>
+        <p>Rivergate validates projected workload JWTs against explicitly configured issuer, JWKS, and audience values. Mappings bind an exact cluster, namespace, ServiceAccount name, and UID. The Operator is namespace-scoped and does not store source values in its CRDs or status.</p>
+        <div class="doc-callout"><strong>Kubernetes Secrets contain plaintext values</strong><p>Once delivered, values are accessible to sufficiently privileged Kubernetes API, node, or etcd administrators. Enable Kubernetes encryption at rest, limit namespace RBAC, and follow the <a href="/docs/kubernetes.html">workload guide</a>. Revoking Rivergate access does not erase values already delivered into a cluster.</p></div>
+        <h2>Telemetry privacy</h2>
+        <p>THOTH uses bounded metric labels and excludes secret values, credentials, private keys, user IDs, and individual secret identifiers from telemetry. Metrics listeners are unauthenticated and must stay on a private network. Read the <a href="/docs/observability.html">THOTH guide</a> for supported endpoints and limits.</p>
+        <p>For the detailed design, see the <a href="https://github.com/rivergate-dev/rivergate/blob/main/docs/architecture/security.md">security architecture</a>, <a href="https://github.com/rivergate-dev/rivergate/blob/main/docs/architecture/cryptography.md">cryptography guide</a>, and <a href="https://github.com/rivergate-dev/rivergate/blob/main/docs/architecture/audit.md">audit design</a>.</p>
+        <div class="doc-pagination"><a href="/docs/concepts.html"><span>Previous</span><strong>← Core concepts</strong></a><a href="/docs/api.html"><span>Next</span><strong>API and SDK →</strong></a></div>
+      </main>
+    </div>
+    <footer class="docs-footer"><a href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="118" height="50" /></a><span>Open-source secrets management, built in the open.</span><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contributing.html">Contributing</a><a href="https://github.com/rivergate-dev/rivergate">GitHub ↗</a></nav></footer>
+  </body>
+</html>

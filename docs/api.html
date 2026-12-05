@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#080d17" />
+    <meta name="description" content="Use the Rivergate versioned REST API and Go SDK to integrate secrets into applications." />
+    <link rel="canonical" href="https://rivergate.dev/docs/api.html" /><link rel="icon" type="image/svg+xml" href="/rivergate-icon.svg" /><link rel="stylesheet" href="/docs/docs.css" />
+    <title>REST API and Go SDK — Rivergate docs</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to documentation</a><header class="docs-site-header"><a class="docs-lockup" href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="142" height="60" /></a><nav class="docs-header-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/docs/">Docs</a><a href="https://github.com/rivergate-dev/rivergate" class="docs-github">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+    <div class="docs-layout">
+      <nav class="docs-sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Start here</p><a href="/docs/">Documentation home</a><a href="/docs/quickstart.html">Quickstart</a><p class="sidebar-label">Platform</p><a href="/docs/concepts.html">Core concepts</a><a href="/docs/security.html">Security model</a><a href="/docs/roadmap.html">Roadmap and status</a><p class="sidebar-label">Build and integrate</p><a href="/docs/api.html" aria-current="page">REST API and Go SDK</a><a href="/docs/cli.html">Command line</a><a href="/docs/kubernetes.html">Kubernetes Operator</a><p class="sidebar-label">Run Rivergate</p><a href="/docs/deployment.html">Deployment</a><a href="/docs/observability.html">THOTH observability</a></nav>
+      <main class="docs-main" id="main">
+        <p class="breadcrumbs"><a href="/docs/">Documentation</a> / Build and integrate / API and Go SDK</p>
+        <h1>Integrate with Rivergate.</h1>
+        <p class="lead">The versioned REST API is the integration boundary for the CLI, Go SDK, dashboard, and Kubernetes Operator. Client credentials inherit Rivergate authorization; they do not bypass it.</p>
+        <h2>API contract</h2>
+        <ul><li>Resource routes are versioned under <code>/api/v1</code>.</li><li>The canonical OpenAPI 3.1 contract is <a href="https://github.com/rivergate-dev/rivergate/blob/main/api/openapi.yaml">in the core repository</a> and is served by a running API at <code>/openapi.yaml</code>.</li><li>Requests and responses use JSON. Errors include a safe error code, message, and request ID.</li><li>List operations return metadata. Secret values require an explicit authorized value or version read.</li></ul>
+        <h2>Read behavior</h2>
+        <p>Secret list and version-history responses do not include values. Explicit value reads return plaintext to the caller and use <code>Cache-Control: no-store</code>. Rivergate records the read before returning the value; if the audit transaction cannot commit, the request fails closed.</p>
+        <p>Use HTTPS for deployed instances. Do not put secret values in paths, query strings, logs, telemetry, source control, or command arguments. Treat a successful value response as sensitive in memory and at the client boundary.</p>
+        <h2>Personal API tokens</h2>
+        <p>Personal tokens belong to a Rivergate principal, inherit current memberships and policies, can be revoked immediately, and expire within 90 days. The raw token is shown once. The server stores only a verifier. Token issuance and revocation are audited.</p>
+        <div class="doc-callout warning"><strong>Token management UI status</strong><p>The current dashboard does not yet provide a token-management screen. Follow the API and client setup described in the <a href="https://github.com/rivergate-dev/rivergate/blob/main/docs/api/developer-guide.md">developer guide</a>; do not assume the dashboard exposes every API operation.</p></div>
+        <h2>Go SDK</h2>
+        <p>The supported Go module is maintained separately as <a href="https://github.com/rivergate-dev/rivergate-sdk-go">rivergate-sdk-go</a>. Its client keeps the bearer token in memory and provides typed organization, project, environment, and secret methods.</p>
+        <pre><code>import (<br />    "context"<br />    rivergate "github.com/rivergate-dev/rivergate-sdk-go"<br />)<br /><br />client, err := rivergate.NewClient("https://rivergate.example.com", token)<br />if err != nil { return err }<br />organizations, err := client.ListOrganizations(context.Background())<br />if err != nil { return err }</code></pre>
+        <p>The SDK accepts plain HTTP only for loopback addresses. Secret values returned by explicit reads are plaintext in process memory; never log or persist them without a separate protection decision.</p>
+        <h2>More API detail</h2>
+        <div class="doc-cards"><a class="doc-card" href="https://github.com/rivergate-dev/rivergate/blob/main/docs/api/developer-guide.md"><span class="card-kicker">Canonical guide</span><strong>API, SDK, and CLI developer guide</strong><p>Full authentication flows, request examples, error semantics, and current limitations.</p></a><a class="doc-card" href="https://github.com/rivergate-dev/rivergate/blob/main/docs/architecture/secrets-api.md"><span class="card-kicker">API design</span><strong>Secrets API contract</strong><p>Detailed resource and version behavior from the application repository.</p></a></div>
+        <div class="doc-pagination"><a href="/docs/security.html"><span>Previous</span><strong>← Security model</strong></a><a href="/docs/cli.html"><span>Next</span><strong>Command line →</strong></a></div>
+      </main>
+    </div>
+    <footer class="docs-footer"><a href="/" aria-label="Rivergate home"><img src="/rivergate-lockup.svg" alt="Rivergate" width="118" height="50" /></a><span>Open-source secrets management, built in the open.</span><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contributing.html">Contributing</a><a href="https://github.com/rivergate-dev/rivergate">GitHub ↗</a></nav></footer>
+  </body>
+</html>
