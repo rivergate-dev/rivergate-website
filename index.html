@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#fbfcf6" />
   <meta name="description"
-    content="Open-source, self-hosted secrets management with built-in observability." />
+    content="Open-source secrets and KMS, PKI and certificates, plus platform observability and recovery." />
   <meta property="og:title" content="Rivergate — guard every secret, trace every read" />
-  <meta property="og:description" content="Open-source, self-hosted secrets management with built-in observability." />
+  <meta property="og:description" content="Open-source secrets and KMS, PKI and certificates, plus platform observability and recovery." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rivergate.dev/" />
   <meta name="twitter:card" content="summary" />
@@ -34,7 +34,8 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="#anubis"><i class="nd nd-a" aria-hidden="true"></i>Anubis</a>
-      <a href="#thoth"><i class="nd nd-t" aria-hidden="true"></i>Thoth</a>
+      <a href="#horus">Horus</a>
+      <a href="#osiris"><i class="nd nd-o" aria-hidden="true"></i>OSIRIS</a>
       <a href="#deliver">Integrations</a>
       <a href="https://docs.rivergate.dev/">Docs</a>
       <a class="nav-github" href="https://github.com/rivergate-dev/rivergate">GitHub <span class="btn-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
@@ -48,7 +49,7 @@
       <div class="hero-glow" aria-hidden="true"><i class="blob blob-a"></i><i class="blob blob-b"></i></div>
       <div class="hero-copy">
         <h1 id="hero-title"><span class="ln"><span>Guard every secret.</span></span><span class="ln"><span class="grad">Trace every read.</span></span></h1>
-        <p class="hero-lede">Encrypted storage, tenant isolation and a tamper-evident audit trail, with the observability to run it all on your own infrastructure.</p>
+        <p class="hero-lede">ANUBIS protects secrets and keys. HORUS automates certificates. OSIRIS gives Rivergate observability and recovery tools.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="https://docs.rivergate.dev/quickstart.html"><span class="btn-label"><span>Run it locally</span><em aria-hidden="true">Run it locally</em></span><span class="btn-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           <a class="button button-quiet" href="https://github.com/rivergate-dev/rivergate"><span class="btn-label"><span>View on GitHub</span><em aria-hidden="true">View on GitHub</em></span><span class="btn-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
@@ -108,16 +109,17 @@
     <!-- ANUBIS -->
     <section class="module section-wrap" id="anubis" aria-labelledby="anubis-title">
       <div class="module-copy reveal">
-        <p class="module-tag tag-anubis">ANUBIS · Secrets &amp; key management</p>
+        <p class="module-tag tag-anubis">ANUBIS · Secrets &amp; KMS</p>
         <h2 class="split" id="anubis-title"><span class="ln2"><em>Encrypt every value.</em></span><span class="ln2"><span class="acc">Gate every read.</span></span></h2>
-        <p>Encrypted before it reaches PostgreSQL. Returned only after the read is audited.</p>
+        <p>ANUBIS manages secrets and cryptographic keys. Values are encrypted before storage and decrypted only after an authorized read is audited.</p>
         <ul class="ticks">
           <li><b>Envelope encryption</b> AES-256-GCM with a per-tenant key hierarchy.</li>
           <li><b>Immutable versions</b> Every change is a new version; rollback adds one.</li>
           <li><b>Default-deny access</b> Scoped roles and policies, enforced server-side.</li>
           <li><b>Tamper-evident audit</b> Hash-chained records with signed checkpoints.</li>
-          <li><b>Key rotation</b> Resumable rewrapping of project, organization and root keys.</li>
+          <li><b>Key and secret rotation</b> Resumable key rewrapping and scheduled replacement requests.</li>
           <li><b>Dynamic credentials</b> Leased, expiring PostgreSQL credentials.</li>
+          <li><b>Workload identity</b> Kubernetes Operator is implemented; cloud runtime identity is next.</li>
         </ul>
       </div>
       <div class="keychain reveal" role="img"
@@ -134,11 +136,11 @@
       </div>
     </section>
 
-    <!-- THOTH -->
-    <section class="module module-flip section-wrap" id="thoth" aria-labelledby="thoth-title">
+    <!-- OSIRIS -->
+    <section class="module module-flip section-wrap" id="osiris" aria-labelledby="osiris-title">
       <div class="signals reveal" role="img"
         aria-label="Telemetry signal paths: Prometheus scrape, OpenTelemetry export, structured logs">
-        <p class="panel-label">What THOTH reports</p>
+        <p class="panel-label">What OSIRIS reports</p>
         <div class="sig-row"><span class="sig-name">http.server.request.duration</span><span class="sig-type">histogram</span></div>
         <div class="sig-row"><span class="sig-name">http.server.active_requests</span><span class="sig-type">gauge</span></div>
         <div class="sig-row"><span class="sig-name">rivergate.worker.job.runs</span><span class="sig-type">counter</span></div>
@@ -152,14 +154,62 @@
         </div>
       </div>
       <div class="module-copy reveal">
-        <p class="module-tag tag-thoth">THOTH · Observability</p>
-        <h2 class="split" id="thoth-title"><span class="ln2"><em>See what the platform</em></span><span class="ln2"><span class="acc">is doing.</span></span></h2>
-        <p>Operational visibility, kept separate from the security audit log. Works with Prometheus and OpenTelemetry; neither is required.</p>
+        <p class="module-tag tag-osiris">OSIRIS · Observability</p>
+        <h2 class="split" id="osiris-title"><span class="ln2"><em>See what the platform</em></span><span class="ln2"><span class="acc">is doing.</span></span></h2>
+        <p>Operational visibility into Rivergate itself, kept separate from the security audit log. Works with Prometheus and OpenTelemetry; neither is required.</p>
         <ul class="ticks ticks-violet">
           <li><b>API and worker</b> Requests, latency, job runs and failures.</li>
           <li><b>Dependencies</b> PostgreSQL and Redis health and pool state.</li>
-          <li><b>Admin view</b> Live health in the dashboard.</li>
+          <li><b>ANUBIS and HORUS</b> Monitor module health as certificate services come online.</li>
+          <li><b>Health and alerts</b> Live Rivergate status in the authenticated dashboard.</li>
           <li><b>Safe by design</b> No secret values or identifiers in telemetry.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- HORUS -->
+    <section class="module module-horus section-wrap" id="horus" aria-labelledby="horus-title">
+      <div class="module-copy reveal">
+        <p class="module-tag tag-horus">HORUS · PKI and certificate lifecycle · In design</p>
+        <h2 class="split" id="horus-title"><span class="ln2"><em>Issue with trust.</em></span><span class="ln2"><span>Renew before expiry.</span></span></h2>
+        <p>HORUS is the approved PKI capability in Rivergate's roadmap. Its certificate authority, issuance and renewal services are not available yet.</p>
+        <ul class="ticks ticks-horus">
+          <li><b>Certificate authorities</b> Root and intermediate CAs with defined key custody.</li>
+          <li><b>Certificate lifecycle</b> Issuance, renewal, revocation and inventory.</li>
+          <li><b>Internal TLS</b> Trusted certificates for Rivergate services and workloads.</li>
+          <li><b>ACME integration</b> Automate eligible public certificates through providers such as Let's Encrypt.</li>
+          <li><b>Kubernetes certificates</b> Certificate delivery and renewal automation for clusters.</li>
+        </ul>
+      </div>
+      <div class="keychain reveal" role="img" aria-label="Planned certificate hierarchy: offline root CA, issuing CA, workload certificate">
+        <p class="panel-label">HORUS · Planned trust chain</p>
+        <div class="kc-node kc-root"><span>Root CA</span><small>custody and recovery policy to be designed</small></div>
+        <div class="kc-link" aria-hidden="true"></div>
+        <div class="kc-node"><span>Intermediate CA</span><small>constrained issuing authority</small></div>
+        <div class="kc-link" aria-hidden="true"></div>
+        <div class="kc-node kc-leaf"><span>Workload certificate</span><small>issued, renewed and tracked</small></div>
+      </div>
+    </section>
+
+    <!-- OSIRIS -->
+    <section class="module module-flip module-osiris section-wrap" id="osiris-recovery" aria-labelledby="osiris-recovery-title">
+      <div class="signals osiris-panel reveal" role="img" aria-label="Planned recovery set: PostgreSQL backup, separate key custody, audit verification and isolated restore">
+        <p class="panel-label">OSIRIS · Recovery set</p>
+        <div class="sig-row"><span class="sig-name">PostgreSQL</span><span class="sig-type">Encrypted backup · PITR</span></div>
+        <div class="sig-row"><span class="sig-name">Root keys</span><span class="sig-type">Separate recovery copies</span></div>
+        <div class="sig-row"><span class="sig-name">Audit keys</span><span class="sig-type">Integrity verification</span></div>
+        <div class="sig-row"><span class="sig-name">Restore</span><span class="sig-type">Isolated verification</span></div>
+        <p class="panel-foot">Recovery automation is planned. Follow the current operator recovery guide.</p>
+      </div>
+      <div class="module-copy reveal">
+        <p class="module-tag tag-osiris">OSIRIS · Backup and recovery · In design</p>
+        <h2 class="split" id="osiris-recovery-title"><span class="ln2"><em>Recover with proof.</em></span><span class="ln2"><span>Restore with confidence.</span></span></h2>
+        <p>OSIRIS is planned to coordinate backup, disaster recovery, restoration and key recovery. A backup is only useful after Rivergate verifies the database and required key hierarchy together in an isolated restore.</p>
+        <ul class="ticks ticks-osiris">
+          <li><b>Backup and disaster recovery</b> Track protected database backups and recovery material.</li>
+          <li><b>Key recovery</b> Preserve required root-key versions through a separate custody path.</li>
+          <li><b>Restoration</b> Verify restored data, keys and audit integrity before serving traffic.</li>
+          <li><b>Health dashboards and alerts</b> Show backup freshness and restore exercise status.</li>
         </ul>
       </div>
     </section>
@@ -209,11 +259,11 @@ spec:
   <div class="rg-footer-inner">
     <div class="rg-foot-brand">
       <a class="brand" href="index.html" aria-label="Rivergate home"><img class="logo-dark" src="rivergate-lockup.svg" alt="Rivergate" width="112" height="47" /><img class="logo-light" src="rivergate-lockup-light.svg" alt="" width="112" height="47" /></a>
-      <p>Open-source secrets management and observability for your own infrastructure.</p>
+      <p>Open-source security for your infrastructure. ANUBIS and OSIRIS observability are implemented; HORUS and OSIRIS recovery are in design.</p>
       <a class="rg-foot-cta" href="https://docs.rivergate.dev/quickstart.html">Run it locally <span aria-hidden="true">→</span></a>
     </div>
     <nav class="rg-foot-cols" aria-label="Footer">
-      <div><h4>Product</h4><a href="index.html#anubis">Anubis</a><a href="index.html#thoth">Thoth</a><a href="index.html#deliver">Integrations</a></div>
+      <div><h4>Product</h4><a href="index.html#anubis">ANUBIS</a><a href="index.html#horus">HORUS</a><a href="index.html#osiris">OSIRIS</a></div>
       <div><h4>Documentation</h4><a href="https://docs.rivergate.dev/quickstart.html">Quickstart</a><a href="https://docs.rivergate.dev/concepts.html">Core concepts</a><a href="https://docs.rivergate.dev/api.html">REST API</a><a href="https://docs.rivergate.dev/kubernetes.html">Kubernetes Operator</a><a href="https://docs.rivergate.dev/deployment.html">Deployment</a><a href="https://docs.rivergate.dev/security.html">Security model</a></div>
       <div><h4>Repositories</h4><a href="https://github.com/rivergate-dev/rivergate">Core platform ↗</a><a href="https://github.com/rivergate-dev/rivergate-cli">CLI ↗</a><a href="https://github.com/rivergate-dev/rivergate-sdk-go">Go SDK ↗</a><a href="https://github.com/rivergate-dev/rivergate-operator">Operator ↗</a><a href="https://github.com/rivergate-dev/rivergate-helm">Helm charts ↗</a><a href="https://github.com/rivergate-dev/rivergate-deployment">Deployment ↗</a></div>
     </nav>

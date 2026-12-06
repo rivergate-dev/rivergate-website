@@ -1,5 +1,5 @@
 /* Shared design tokens + theme toggle. Dark = black + lemon; light = white + lime via [data-theme="light"].
-   --violet is the THOTH accent (leaf green); --accent is the ANUBIS/brand lemon-lime. */
+   --violet is the OSIRIS accent (leaf green); --accent is the ANUBIS/brand lemon-lime. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #080a05;
