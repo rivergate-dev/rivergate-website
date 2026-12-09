@@ -192,8 +192,9 @@ curl -sS "https://rivergate.example.com$BASE/secrets/SECRET_ID/value" \
 <tr><td><code>GET /auth/session</code> · <code>POST /auth/logout</code></td><td>Inspect or end a session.</td></tr>
 <tr><td><code>GET</code> · <code>POST /auth/tokens</code> · <code>DELETE /auth/tokens/{token}</code></td><td>Personal API tokens.</td></tr>
 <tr><td><code>/auth/workload/…</code></td><td>Kubernetes cluster trust, mappings and token exchange. See <a href="kubernetes.html#workload-identity">Operator</a>.</td></tr>
-<tr><td><code>GET /api/v1/system/observability</code></td><td>Live health and operational measurements (system administrators).</td></tr>
-<tr><td><code>/api/v1/system/osiris/recovery/…</code></td><td>System-admin-only backup status, queue, verification, isolated restore exercise and job history.</td></tr>
+<tr><td><code>GET /api/v1/organizations/{organization}/osiris/overview</code></td><td>Organization-scoped ANUBIS and HORUS operation history, latency, CA health, expiry timeline and alerts. Requires the organization's <code>observability.read</code> action.</td></tr>
+<tr><td><code>GET /api/v1/system/observability</code></td><td>Deployment-wide live health and process measurements (system administrators).</td></tr>
+<tr><td><code>/api/v1/system/recovery/…</code></td><td>Platform recovery: system-admin-only backup status, queue, verification, isolated restore exercise and job history.</td></tr>
 <tr><td><code>GET /health/live</code> · <code>/health/ready</code> · <code>/openapi.yaml</code></td><td>Probes and the contract.</td></tr>
 </tbody></table></div>
 
@@ -211,7 +212,7 @@ curl -sS "https://rivergate.example.com$BASE/secrets/SECRET_ID/value" \
   <div class="rg-footer-inner">
     <div class="rg-foot-brand">
       <a class="brand" href="https://rivergate.dev/" aria-label="Rivergate home"><img class="logo-dark" src="rivergate-lockup.svg" alt="Rivergate" width="112" height="47" /><img class="logo-light" src="rivergate-lockup-light.svg" alt="" width="112" height="47" /></a>
-      <p>ANUBIS Secrets Management &amp; KMS, HORUS PKI &amp; Certificate Management, and OSIRIS Observability, Backup &amp; Disaster Recovery.</p>
+      <p>ANUBIS Secrets Management &amp; KMS, HORUS PKI &amp; Certificate Management, and OSIRIS Observability.</p>
       <a class="rg-foot-cta" href="quickstart.html">Run it locally <span aria-hidden="true">→</span></a>
     </div>
     <nav class="rg-foot-cols" aria-label="Footer">

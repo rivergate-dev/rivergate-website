@@ -10,7 +10,7 @@
     <script src="theme.js"></script>
     <link rel="stylesheet" href="theme.css" />
     <link rel="stylesheet" href="docs.css" />
-    <title>OSIRIS — Backup &amp; Disaster Recovery — Rivergate docs</title>
+    <title>Platform Backup and Disaster Recovery — Rivergate docs</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to documentation</a>
@@ -22,26 +22,26 @@
       <nav class="docs-sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Get started</p><a href="index.html">Overview</a><a href="quickstart.html">Quickstart</a><p class="sidebar-label">Concepts</p><a href="concepts.html">Core concepts</a><a href="authentication.html">Authentication</a><a href="secrets.html">Secrets and access</a><a href="keys.html">Keys and encryption</a><a href="rotation.html">Rotation and credentials</a><a href="audit.html">Audit log</a><p class="sidebar-label">Build</p><a href="api.html">REST API</a><a href="cli.html">Command line</a><a href="sdk.html">Go SDK</a><a href="horus.html">HORUS PKI</a><a href="kubernetes.html">Kubernetes Operator</a><p class="sidebar-label">Operate</p><a href="deployment.html">Deployment</a><a href="observability.html">Observability</a><a href="recovery.html" aria-current="page">Backup and recovery</a><p class="sidebar-label">Security</p><a href="security.html">Security model</a></nav>
       <main class="docs-main" id="main">
         <p class="breadcrumbs"><a href="https://rivergate.dev/">Rivergate</a> / <a href="index.html">Docs</a> / Operate / Backup and recovery</p>
-        <h1>OSIRIS — Backup &amp; Disaster Recovery</h1>
-        <p class="lead">OSIRIS creates encrypted PostgreSQL recovery points, authenticates backup manifests, tracks required key references and supports isolated restore checks. Root and audit signing key bytes remain under independent operator custody.</p>
+        <h1>Platform backup and disaster recovery</h1>
+        <p class="lead">Rivergate system administrators manage encrypted PostgreSQL recovery points, authenticated backup manifests, required key references and isolated restore checks. This is a platform operations capability separate from OSIRIS organization observability.</p>
         
 <div class="doc-callout warning"><strong>Local recovery storage needs a separate failure domain</strong><p>The first implementation writes encrypted backup files to a private local or mounted filesystem. Replicate those files and their manifests, and preserve their encryption key plus Rivergate root-key recovery material separately. Rivergate does not configure off-site replication or notification delivery.</p></div>
 
-<h2 id="configure-osiris">Configure OSIRIS recovery</h2>
-<p>Set <code>OSIRIS_BACKUP_DIR</code> and <code>OSIRIS_BACKUP_KEY_FILE</code> on both API and worker. The directory must be an absolute persistent path owned by the service user with mode <code>0700</code>. The key file must contain exactly 32 random bytes, be owned by the service user and use mode <code>0600</code>. Configure <code>OSIRIS_BACKUP_INTERVAL</code> (default <code>24h</code>) and <code>OSIRIS_BACKUP_RETENTION</code> (default <code>14</code>). Apply migration <code>000022_osiris_recovery.sql</code> before starting either process.</p>
-<p>The worker schedules backups and runs admin-requested verification and restore exercises. System administrators use <strong>OSIRIS · Observability, Backup &amp; Disaster Recovery</strong> to inspect freshness, job results, required root-key IDs and versions, and restore checks. Backup files contain an encrypted PostgreSQL archive and an encrypted sanitized configuration snapshot; database password contents, Redis state, root-key bytes, audit signing private keys and Kubernetes target Secrets are not included.</p>
-<p>For a restore exercise, configure <code>OSIRIS_RESTORE_DATABASE</code> as a separate empty <code>rivergate_restore_*</code> database created from <code>template0</code>. HORUS's public CA/certificate inventory and ANUBIS's encrypted key/secret records are in the PostgreSQL dump.</p>
+<h2 id="configure-platform-recovery">Configure platform recovery</h2>
+<p>Set <code>PLATFORM_BACKUP_DIR</code> and <code>PLATFORM_BACKUP_KEY_FILE</code> on both API and worker. The directory must be an absolute persistent path owned by the service user with mode <code>0700</code>. The key file must contain exactly 32 random bytes, be owned by the service user and use mode <code>0600</code>. Configure <code>PLATFORM_BACKUP_INTERVAL</code> (default <code>24h</code>) and <code>PLATFORM_BACKUP_RETENTION</code> (default <code>14</code>). Apply all migrations, including the historical recovery schema <code>000022_osiris_recovery.sql</code>, tenant observability <code>000023_osiris_tenant_observability.sql</code>, and recovery rename <code>000024_platform_recovery.sql</code>, before starting either process.</p>
+<p>The worker schedules backups and runs admin-requested verification and restore exercises. System administrators use the <strong>Platform health and recovery</strong> workspace to inspect freshness, job results, required root-key IDs and versions, and restore checks. Backup files contain an encrypted PostgreSQL archive and an encrypted sanitized configuration snapshot; database password contents, Redis state, root-key bytes, audit signing private keys and Kubernetes target Secrets are not included.</p>
+<p>For a restore exercise, configure <code>PLATFORM_RESTORE_DATABASE</code> as a separate empty <code>rivergate_restore_*</code> database created from <code>template0</code>. HORUS's public CA/certificate inventory and ANUBIS's encrypted key/secret records are in the PostgreSQL dump.</p>
 
 <h2 id="offline-restore">Restore without the source catalog</h2>
 <p>If the source database is unavailable, prepare a fresh empty target database from <code>template0</code>, mount the backup directory and key, load the deployment configuration and credential files, then run:</p>
-<pre data-lang="sh"><code>rivergate-osiris-restore 32_CHARACTER_BACKUP_ID</code></pre>
-<p>The command verifies the authenticated manifest, key fingerprint, encrypted file digests and authentication, then restores without clean or drop options. Set <code>DATABASE_NAME</code> to the restored database and unset <code>OSIRIS_RESTORE_DATABASE</code> before starting Rivergate on that database. Confirm the root-key versions and audit signing trust material are available before serving traffic. After an interrupted restore, recreate the isolated target as an empty database before retrying.</p>
+<pre data-lang="sh"><code>rivergate-platform-restore 32_CHARACTER_BACKUP_ID</code></pre>
+<p>The command verifies the authenticated manifest, key fingerprint, encrypted file digests and authentication, then restores without clean or drop options. Set <code>DATABASE_NAME</code> to the restored database and unset <code>PLATFORM_RESTORE_DATABASE</code> before starting Rivergate on that database. Confirm the root-key versions and audit signing trust material are available before serving traffic. After an interrupted restore, recreate the isolated target as an empty database before retrying.</p>
 
 <h2 id="what-needs-backing-up">What needs backing up</h2>
 <div class="doc-table-wrap"><table>
 <thead><tr><th>State</th><th>Where it lives</th><th>How to protect it</th></tr></thead>
 <tbody>
-<tr><td><strong>Database</strong></td><td>PostgreSQL: tenants, encrypted secret versions, wrapped keys, policies, identities, HORUS public CA/certificate state, OSIRIS catalog, audit records and checkpoints.</td><td>OSIRIS writes encrypted custom-format database archives. It does not provide WAL/PITR; configure PostgreSQL-native point-in-time recovery separately if required.</td></tr>
+<tr><td><strong>Database</strong></td><td>PostgreSQL: tenants, encrypted secret versions, wrapped keys, policies, identities, HORUS public CA/certificate state, platform recovery catalog, audit records and checkpoints.</td><td>Platform recovery writes encrypted custom-format database archives. It does not provide WAL/PITR; configure PostgreSQL-native point-in-time recovery separately if required.</td></tr>
 <tr><td><strong>Root keys</strong></td><td>Versioned key files outside PostgreSQL.</td><td>Separate, access-controlled recovery copies in a different storage boundary. Record key IDs, never key material, in your manifest.</td></tr>
 <tr><td><strong>Audit signing keys</strong></td><td>Worker key file.</td><td>Back up independently of the root keys. Keep public keys and exported signed checkpoints outside Rivergate’s database.</td></tr>
 <tr><td><strong>Configuration</strong></td><td>Deployment and config versions.</td><td>Version non-secret configuration; keep credentials in your secret system.</td></tr>
@@ -98,7 +98,7 @@
   <div class="rg-footer-inner">
     <div class="rg-foot-brand">
       <a class="brand" href="https://rivergate.dev/" aria-label="Rivergate home"><img class="logo-dark" src="rivergate-lockup.svg" alt="Rivergate" width="112" height="47" /><img class="logo-light" src="rivergate-lockup-light.svg" alt="" width="112" height="47" /></a>
-      <p>ANUBIS Secrets Management &amp; KMS, HORUS PKI &amp; Certificate Management, and OSIRIS Observability, Backup &amp; Disaster Recovery.</p>
+      <p>ANUBIS Secrets Management &amp; KMS, HORUS PKI &amp; Certificate Management, and OSIRIS Observability.</p>
       <a class="rg-foot-cta" href="quickstart.html">Run it locally <span aria-hidden="true">→</span></a>
     </div>
     <nav class="rg-foot-cols" aria-label="Footer">

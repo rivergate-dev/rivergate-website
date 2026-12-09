@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fbfcf6" />
-    <meta name="description" content="OSIRIS: Prometheus metrics, OpenTelemetry export, structured logs, health checks, alerts and the system-admin view — without exposing secrets." />
+    <meta name="description" content="OSIRIS provides organization-scoped Rivergate observability for ANUBIS and HORUS, with isolated event history, performance trends and alerts." />
     <link rel="canonical" href="https://docs.rivergate.dev/observability.html" />
     <link rel="icon" type="image/svg+xml" href="rivergate-icon.svg" />
     <script src="theme.js"></script>
     <link rel="stylesheet" href="theme.css" />
     <link rel="stylesheet" href="docs.css" />
-    <title>OSIRIS — Observability, Backup &amp; Disaster Recovery — Rivergate docs</title>
+    <title>OSIRIS — Organization Observability — Rivergate docs</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to documentation</a>
@@ -22,11 +22,11 @@
       <nav class="docs-sidebar" aria-label="Documentation navigation"><p class="sidebar-label">Get started</p><a href="index.html">Overview</a><a href="quickstart.html">Quickstart</a><p class="sidebar-label">Concepts</p><a href="concepts.html">Core concepts</a><a href="authentication.html">Authentication</a><a href="secrets.html">Secrets and access</a><a href="keys.html">Keys and encryption</a><a href="rotation.html">Rotation and credentials</a><a href="audit.html">Audit log</a><p class="sidebar-label">Build</p><a href="api.html">REST API</a><a href="cli.html">Command line</a><a href="sdk.html">Go SDK</a><a href="horus.html">HORUS PKI</a><a href="kubernetes.html">Kubernetes Operator</a><p class="sidebar-label">Operate</p><a href="deployment.html">Deployment</a><a href="observability.html" aria-current="page">Observability</a><a href="recovery.html">Backup and recovery</a><p class="sidebar-label">Security</p><a href="security.html">Security model</a></nav>
       <main class="docs-main" id="main">
         <p class="breadcrumbs"><a href="https://rivergate.dev/">Rivergate</a> / <a href="index.html">Docs</a> / Operate / Observability</p>
-        <h1>OSIRIS — Observability, Backup &amp; Disaster Recovery</h1>
-    <p class="lead">OSIRIS monitors Rivergate services and manages platform recovery. It exposes Prometheus and OpenTelemetry signals and provides live health, certificate-lifecycle and encrypted-backup status in the system-admin dashboard.</p>
+        <h1>OSIRIS — Organization Observability</h1>
+    <p class="lead">Every organization has an isolated OSIRIS dashboard within the shared Rivergate service. It reports that organization's ANUBIS and HORUS activity, API performance, alerts and history. Platform backup and recovery are separate system-administrator operations.</p>
         
 <h2 id="signal-paths">Signal paths</h2>
-<p>The API and the worker each provide three ways to observe them.</p>
+<p>OSIRIS combines tenant-scoped application events with deployment-wide operator signals.</p>
 <div class="doc-table-wrap"><table>
 <thead><tr><th>Path</th><th>Interface</th><th>Notes</th></tr></thead>
 <tbody>
@@ -34,7 +34,7 @@
 <tr><td><strong>OpenTelemetry</strong></td><td>OTLP/HTTP logs, metrics and traces</td><td>Optional. Standard <code>OTEL_EXPORTER_OTLP_*</code> variables.</td></tr>
 <tr><td><strong>Logs</strong></td><td>Structured JSON on stdout</td><td>Collected by your container log pipeline. Sampled request logs carry trace and span IDs.</td></tr>
 </tbody></table></div>
-<p>Rivergate does not bundle Prometheus, Grafana, an OpenTelemetry Collector, alert notification, or metric history. It exposes standard interfaces, and you connect the backend you prefer.</p>
+<p>Rivergate does not bundle Prometheus, Grafana, an OpenTelemetry Collector or alert notification. The native organization dashboard keeps bounded request history and operation events in PostgreSQL; external systems can consume deployment-wide Prometheus and OTLP signals.</p>
 
 <h2 id="what-is-measured">What is measured</h2>
 <div class="doc-table-wrap"><table>
@@ -44,19 +44,20 @@
 <tr><td>PostgreSQL</td><td>Operation counts and durations by <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> or other; errors without SQL or arguments; live pool state and acquisition counters.</td></tr>
 <tr><td>Redis</td><td>Command categories and durations, errors without keys or values, pipeline timing, pool state, waits and timeouts.</td></tr>
 <tr><td>Worker</td><td>Per-batch runs, failures, worked batches and duration for audit checkpoints, key rotation, hierarchy rotation, lease expiry and revocation, and replacement-request scheduling.</td></tr>
-<tr><td>ANUBIS and HORUS</td><td>Secret and key operation/failure counters; certificate issuance, renewal, revocation, active inventory and certificates expiring within 30 days.</td></tr>
-<tr><td>Rotation state</td><td>Aggregate counts: running key rotations, pending replacement requests, pending credential revocations, failed leases in the last 24 hours. No tenant or resource IDs.</td></tr>
-<tr><td>Recovery</td><td>Encrypted backup job results, latest backup and verification time, restore exercise state and key-custody references.</td></tr>
+<tr><td>ANUBIS · organization view</td><td>Secret reads/writes/updates/deletes and failures, KMS/encryption operations, dynamic credential issue/revoke activity, API throughput and latency.</td></tr>
+<tr><td>HORUS · organization view</td><td>Certificate issue/renew/revoke outcomes, CA hierarchy health, expiry timeline, ACME and DNS provider failures, and signing/API latency.</td></tr>
+<tr><td>OSIRIS tenant history</td><td>Organization-filtered audit events and bounded route timing, 30-day usage trends, current failures and expiry alerts. Request projections expire after 90 days.</td></tr>
+<tr><td>Shared service health</td><td>API, worker, PostgreSQL and Redis availability. These status values are deployment-wide and do not include other organizations' usage.</td></tr>
 <tr><td>Process</td><td>Go runtime and process metrics, uptime, and API request totals since start.</td></tr>
 <tr><td>Health</td><td>Liveness and readiness for the API and worker, and current PostgreSQL and Redis availability.</td></tr>
 </tbody></table></div>
-<p>Some totals — API request totals, worker job outcomes, pool counters — are process-lifetime values and reset on restart.</p>
+<p>Organization operation outcomes come from the durable ANUBIS audit chain. Request timing history is a separate 90-day OSIRIS projection. Global process counters and pool counters remain deployment-operator measurements.</p>
 
 <h2 id="health-endpoints">Health endpoints</h2>
 <ul>
 <li><code>GET /health/live</code> — the process responds.</li>
 <li><code>GET /health/ready</code> — PostgreSQL and Redis are reachable. Use this for readiness probes.</li>
-<li>The worker exposes an internal health endpoint that reports fixed job counters to the API for the admin view. It carries no secret or tenant identifiers; keep it on the internal network.</li>
+<li>The worker exposes an internal health endpoint that reports fixed job counters to Rivergate for shared service status. Keep it on the internal network.</li>
 </ul>
 
 <h2 id="scrape-with-prometheus">Scrape with Prometheus</h2>
@@ -100,34 +101,32 @@ docker compose exec worker wget -qO- http://127.0.0.1:9464/metrics | grep -E 'ri
 <li>Spans never carry request bodies, bind values, Redis keys, secret paths or credentials.</li>
 </ul>
 
-<h2 id="the-admin-view">The admin view</h2>
-<p>System administrators have a native <strong>OSIRIS · Observability, Backup &amp; Disaster Recovery</strong> page in the dashboard (<code>GET /api/v1/system/observability</code>) with recovery status and controls under <code>/api/v1/system/osiris/recovery/</code>. It shows API, worker, PostgreSQL and Redis health; pool snapshots; aggregate rotation and HORUS lifecycle state; exporter configuration; backup freshness; integrity checks; recovery jobs; and isolated restore results. It reports current and process-lifetime values, not history, and exporter <em>configuration</em>, not collector reachability.</p>
+<h2 id="organization-dashboards">Organization dashboards</h2>
+<p>The native dashboard calls <code>GET /api/v1/organizations/{organization}/osiris/overview</code>. The API checks the principal's <code>observability.read</code> action for that organization before it creates trusted tenant context. Every operation-history and request-history query includes that organization ID. The browser cannot submit telemetry events or choose an organization without authorization.</p>
+<p>Organization roles owner, admin, auditor and operator can read OSIRIS by default; machine identities cannot. An organization can use a shared Rivergate installation while its events and measurements stay query-isolated. A dedicated service or storage boundary can be offered later for higher-isolation deployments.</p>
+<p>System administrators have a separate <strong>Platform health and recovery</strong> workspace. It uses <code>GET /api/v1/system/observability</code> for deployment-wide process and dependency metrics. Encrypted database backups, verification and isolated restore runs remain in platform recovery operations and are not the default scope of OSIRIS.</p>
 
 <h2 id="alerts">Alerts</h2>
-<p>The admin view raises cards from real current or process-lifetime state:</p>
+<p>Each organization's OSIRIS view derives alerts from its own real operation history:</p>
 <ul>
-<li>API, worker, PostgreSQL or Redis unavailable, or the worker health endpoint not configured.</li>
-<li>API 5xx responses since start.</li>
-<li>PostgreSQL pool at or above 90% of capacity.</li>
-<li>Redis pool wait timeouts.</li>
-<li>Worker job failures since the worker started.</li>
-<li>Pending dynamic credential revocations, and lease failures in the last 24 hours.</li>
-<li>HORUS lifecycle status unavailable or certificates expiring within 30 days.</li>
-<li>Missing or stale encrypted backups and failed recovery jobs.</li>
+<li>ANUBIS secret, key and dynamic credential failures in the last 24 hours.</li>
+<li>HORUS issuance, renewal, revocation, ACME and DNS integration failures.</li>
+<li>Active HORUS certificates expiring within 30 days.</li>
+<li>Shared PostgreSQL, Redis or worker unavailability.</li>
 </ul>
-<p>These are indicators, not durable incident records. Rivergate does not send notifications or keep alert history; use Alertmanager for delivery.</p>
+<p>These are current indicators, not acknowledged incident records. The dashboard retains operation history, but Rivergate does not send notifications or keep alert-state transitions. Use Alertmanager for deployment-level notification delivery.</p>
 
 <h2 id="telemetry-privacy">Telemetry privacy</h2>
-<p>Telemetry never contains secret values, credentials, private keys, SQL text or arguments, Redis keys or values, request bodies, or tenant and resource identifiers.</p>
+<p>Telemetry never contains secret values, credentials, private keys, SQL text or arguments, Redis keys or values, request bodies, or tenant resource identifiers. Authorized organization spans carry the organization ID so a configured trace backend can enforce tenant filtering.</p>
 <ul>
-<li>Metric labels use bounded enums: status classes, route templates, dependency names and fixed worker job names. Organization, project, principal, secret, lease and provider IDs are never labels.</li>
+<li>Metric labels use bounded enums: status classes, route templates, dependency names and fixed worker job names. Organization IDs are not Prometheus labels; only authorized traces use the organization ID attribute.</li>
 <li>Remote log bodies and attributes use allowlists, and raw error values are excluded.</li>
 <li>Telemetry is a separate path from the <a href="audit.html">audit log</a>.</li>
 </ul>
 <div class="doc-callout warning"><strong>Metrics endpoints are unauthenticated</strong><p>Bind them to private networks and allow only approved scrapers.</p></div>
 
 <h2 id="what-osiris-does-not-include">What OSIRIS does not include</h2>
-<p>OSIRIS monitors Rivergate's own services. It is not a general-purpose customer-cluster monitoring product. Historical storage, notification delivery, Operator reconciliation metrics and secret-specific dimensions are not part of OSIRIS. Use Prometheus or your OpenTelemetry backend for retention and Alertmanager for notification delivery.</p>
+<p>OSIRIS monitors Rivergate's own services, not customer applications. Rivergate does not bundle an arbitrary log-search or trace-query backend, Alertmanager, alert acknowledgement workflows, or Operator reconciliation metrics. External OTLP backends must enforce tenant-based query authorization; never give browser code a shared collector credential.</p>
 
         <div class="doc-pagination"><a href="deployment.html"><span>Previous</span><strong>← Deployment</strong></a><a class="next" href="recovery.html"><span>Next</span><strong>Backup and recovery →</strong></a></div>
       </main>
@@ -136,7 +135,7 @@ docker compose exec worker wget -qO- http://127.0.0.1:9464/metrics | grep -E 'ri
   <div class="rg-footer-inner">
     <div class="rg-foot-brand">
       <a class="brand" href="https://rivergate.dev/" aria-label="Rivergate home"><img class="logo-dark" src="rivergate-lockup.svg" alt="Rivergate" width="112" height="47" /><img class="logo-light" src="rivergate-lockup-light.svg" alt="" width="112" height="47" /></a>
-      <p>ANUBIS Secrets Management &amp; KMS, HORUS PKI &amp; Certificate Management, and OSIRIS Observability, Backup &amp; Disaster Recovery.</p>
+      <p>ANUBIS Secrets Management &amp; KMS, HORUS PKI &amp; Certificate Management, and OSIRIS Observability.</p>
       <a class="rg-foot-cta" href="quickstart.html">Run it locally <span aria-hidden="true">→</span></a>
     </div>
     <nav class="rg-foot-cols" aria-label="Footer">

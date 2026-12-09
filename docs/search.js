@@ -13,8 +13,8 @@ const docs = [
   { title: "Kubernetes Operator", description: "Workload identity, RivergateStore and RivergateSecret, delivery and RBAC.", href: "kubernetes.html", keywords: "operator helm crd workload serviceaccount secret sync k8s rbac" },
   { title: "Deployment", description: "Compose, Helm, configuration reference, scaling and upgrades.", href: "deployment.html", keywords: "docker compose helm postgres redis deploy config environment variables tls ingress upgrade" },
   { title: "HORUS PKI", description: "Protected CA signing, certificate lifecycle, ACME DNS-01 and Kubernetes automation.", href: "horus.html", keywords: "horus pki certificate authority ca csr x509 issuance renew revoke crl ocsp acme cloudflare dns kubernetes" },
-  { title: "Observability", description: "Prometheus, OpenTelemetry, health checks, certificate lifecycle, backup status and alerts.", href: "observability.html", keywords: "osiris prometheus opentelemetry otlp metrics traces logs health alerts horus recovery backup" },
-  { title: "Backup and recovery", description: "Encrypted database/config backups, integrity verification, restore workflows and key custody.", href: "recovery.html", keywords: "osiris backup restore disaster recovery key loss compromise rpo rto encrypted manifest" },
+  { title: "OSIRIS observability", description: "Organization-scoped API performance, ANUBIS and HORUS operations, service health and alerts.", href: "observability.html", keywords: "osiris prometheus opentelemetry otlp metrics traces logs health alerts horus tenant organization" },
+  { title: "Platform backup and recovery", description: "Encrypted database/config backups, integrity verification, restore workflows and key custody.", href: "recovery.html", keywords: "platform backup restore disaster recovery key loss compromise rpo rto encrypted manifest" },
   { title: "Security model", description: "Threats, controls, secure handling and operator responsibilities.", href: "security.html", keywords: "security threat model controls incident response hardening responsibilities" }
 ];
 

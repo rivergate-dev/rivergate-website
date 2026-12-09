@@ -79,7 +79,7 @@ _ = value // Do not log or persist this.</code></pre>
 <tr><td><code>Do</code></td><td>Generic call that supports every documented route.</td></tr>
 </tbody></table></div>
 
-<p>The SDK also provides typed HORUS authority and certificate lifecycle methods, ACME account and Cloudflare DNS-01 workflows. See the <a href="horus.html">HORUS guide</a>. OSIRIS recovery controls use an administrator browser session and CSRF protection; the SDK does not expose those system-admin operations.</p>
+<p>The SDK also provides typed HORUS authority and certificate lifecycle methods, ACME account and Cloudflare DNS-01 workflows. See the <a href="horus.html">HORUS guide</a>. Platform recovery controls use an administrator browser session and CSRF protection; the SDK does not expose those system-admin operations.</p>
 
 <h2 id="calling-any-route">Calling any route</h2>
 <pre data-lang="go"><code>var out map[string]any
@@ -105,7 +105,7 @@ if errors.As(err, &amp;apiErr) {
   <div class="rg-footer-inner">
     <div class="rg-foot-brand">
       <a class="brand" href="https://rivergate.dev/" aria-label="Rivergate home"><img class="logo-dark" src="rivergate-lockup.svg" alt="Rivergate" width="112" height="47" /><img class="logo-light" src="rivergate-lockup-light.svg" alt="" width="112" height="47" /></a>
-      <p>ANUBIS Secrets Management &amp; KMS, HORUS PKI &amp; Certificate Management, and OSIRIS Observability, Backup &amp; Disaster Recovery.</p>
+      <p>ANUBIS Secrets Management &amp; KMS, HORUS PKI &amp; Certificate Management, and OSIRIS Observability.</p>
       <a class="rg-foot-cta" href="quickstart.html">Run it locally <span aria-hidden="true">→</span></a>
     </div>
     <nav class="rg-foot-cols" aria-label="Footer">

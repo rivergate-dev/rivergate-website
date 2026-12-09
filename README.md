@@ -4,7 +4,7 @@ This repository contains the public Rivergate home website at [rivergate.dev](ht
 
 ## Pages
 
-- `index.html`: one-page overview of ANUBIS (Secrets Management & KMS), HORUS (PKI & Certificate Management), and OSIRIS (Observability, Backup & Disaster Recovery), integrations, and the Helm/Operator workflow.
+- `index.html`: one-page overview of ANUBIS (Secrets Management & KMS), HORUS (PKI & Certificate Management), and OSIRIS (organization-scoped observability), plus platform operations, integrations, and the Helm/Operator workflow.
 - `docs/`: searchable documentation with guides for ANUBIS, HORUS, OSIRIS, quickstart, authentication, REST API, CLI, Go SDK, Kubernetes Operator, deployment, security and recovery. `docs.js` adds the on-page table of contents, heading anchors and copy buttons.
 - `404.html`: branded not-found page.
 
