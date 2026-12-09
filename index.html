@@ -33,8 +33,8 @@
       <img class="logo-dark" src="rivergate-lockup.svg" alt="Rivergate" width="154" height="65" /><img class="logo-light" src="rivergate-lockup-light.svg" alt="" width="154" height="65" />
     </a>
     <nav aria-label="Main navigation">
-      <a href="#anubis"><i class="nd nd-a" aria-hidden="true"></i>Anubis</a>
-      <a href="#horus">Horus</a>
+      <a href="#anubis"><i class="nd nd-a" aria-hidden="true"></i>ANUBIS</a>
+      <a href="#horus">HORUS</a>
       <a href="#osiris"><i class="nd nd-o" aria-hidden="true"></i>OSIRIS</a>
       <a href="#deliver">Integrations</a>
       <a href="https://docs.rivergate.dev/">Docs</a>
@@ -109,7 +109,7 @@
     <!-- ANUBIS -->
     <section class="module section-wrap" id="anubis" aria-labelledby="anubis-title">
       <div class="module-copy reveal">
-        <p class="module-tag tag-anubis">ANUBIS · Secrets &amp; KMS</p>
+        <p class="module-tag tag-anubis">ANUBIS · Secrets Management &amp; KMS</p>
         <h2 class="split" id="anubis-title"><span class="ln2"><em>Encrypt every value.</em></span><span class="ln2"><span class="acc">Gate every read.</span></span></h2>
         <p>ANUBIS manages secrets and cryptographic keys. Values are encrypted before storage and decrypted only after an authorized read is audited.</p>
         <ul class="ticks">
@@ -118,8 +118,9 @@
           <li><b>Default-deny access</b> Scoped roles and policies, enforced server-side.</li>
           <li><b>Tamper-evident audit</b> Hash-chained records with signed checkpoints.</li>
           <li><b>Key and secret rotation</b> Resumable key rewrapping and scheduled replacement requests.</li>
-          <li><b>Dynamic credentials</b> Leased, expiring PostgreSQL credentials.</li>
-          <li><b>Workload identity</b> Kubernetes Operator is implemented; cloud runtime identity is next.</li>
+          <li><b>Dynamic credentials</b> Short-lived PostgreSQL and Redis credentials.</li>
+          <li><b>External root KMS</b> Native AWS KMS, Google Cloud KMS and Azure Key Vault adapters.</li>
+          <li><b>Workload identity</b> Kubernetes identities receive only policy-authorized secret access.</li>
         </ul>
       </div>
       <div class="keychain reveal" role="img"
@@ -154,13 +155,13 @@
         </div>
       </div>
       <div class="module-copy reveal">
-        <p class="module-tag tag-osiris">OSIRIS · Observability</p>
+        <p class="module-tag tag-osiris">OSIRIS · Observability, Backup &amp; Disaster Recovery</p>
         <h2 class="split" id="osiris-title"><span class="ln2"><em>See what the platform</em></span><span class="ln2"><span class="acc">is doing.</span></span></h2>
         <p>Operational visibility into Rivergate itself, kept separate from the security audit log. Works with Prometheus and OpenTelemetry; neither is required.</p>
         <ul class="ticks ticks-violet">
           <li><b>API and worker</b> Requests, latency, job runs and failures.</li>
           <li><b>Dependencies</b> PostgreSQL and Redis health and pool state.</li>
-          <li><b>ANUBIS and HORUS</b> Monitor module health as certificate services come online.</li>
+          <li><b>ANUBIS and HORUS</b> Secret/key activity, certificate issuance, renewal, revocation and expiry.</li>
           <li><b>Health and alerts</b> Live Rivergate status in the authenticated dashboard.</li>
           <li><b>Safe by design</b> No secret values or identifiers in telemetry.</li>
         </ul>
@@ -170,20 +171,21 @@
     <!-- HORUS -->
     <section class="module module-horus section-wrap" id="horus" aria-labelledby="horus-title">
       <div class="module-copy reveal">
-        <p class="module-tag tag-horus">HORUS · PKI and certificate lifecycle · In design</p>
+        <p class="module-tag tag-horus">HORUS · PKI &amp; Certificate Management</p>
         <h2 class="split" id="horus-title"><span class="ln2"><em>Issue with trust.</em></span><span class="ln2"><span>Renew before expiry.</span></span></h2>
-        <p>HORUS is the approved PKI capability in Rivergate's roadmap. Its certificate authority, issuance and renewal services are not available yet.</p>
+        <p>HORUS manages certificate authorities and X.509 lifecycle policy. ANUBIS signs with protected CA keys through a narrow cryptographic operation; HORUS never reads CA private keys as ordinary secrets.</p>
         <ul class="ticks ticks-horus">
-          <li><b>Certificate authorities</b> Root and intermediate CAs with defined key custody.</li>
-          <li><b>Certificate lifecycle</b> Issuance, renewal, revocation and inventory.</li>
-          <li><b>Internal TLS</b> Trusted certificates for Rivergate services and workloads.</li>
-          <li><b>ACME integration</b> Automate eligible public certificates through providers such as Let's Encrypt.</li>
-          <li><b>Kubernetes certificates</b> Certificate delivery and renewal automation for clusters.</li>
+          <li><b>CA hierarchy and policy</b> Software-backed root and intermediate authorities, with external CA public-certificate inventory.</li>
+          <li><b>Certificate lifecycle</b> CSR validation, issue, renewal, revocation, CRL and OCSP.</li>
+          <li><b>ACME DNS-01</b> Let's Encrypt staging or production with Cloudflare DNS integration.</li>
+          <li><b>Kubernetes certificates</b> Operator-managed TLS Secret delivery and renewal.</li>
+          <li><b>Dashboard</b> Manage authorities, policies, certificates and ACME setup from HORUS.</li>
         </ul>
+        <p><a href="https://docs.rivergate.dev/horus.html">Read the HORUS guide →</a></p>
       </div>
-      <div class="keychain reveal" role="img" aria-label="Planned certificate hierarchy: offline root CA, issuing CA, workload certificate">
-        <p class="panel-label">HORUS · Planned trust chain</p>
-        <div class="kc-node kc-root"><span>Root CA</span><small>custody and recovery policy to be designed</small></div>
+      <div class="keychain reveal" role="img" aria-label="HORUS certificate hierarchy: root CA, intermediate CA, workload certificate, with ANUBIS-protected signing keys">
+        <p class="panel-label">HORUS · Certificate trust chain</p>
+        <div class="kc-node kc-root"><span>Root CA</span><small>private key encrypted and operated by ANUBIS</small></div>
         <div class="kc-link" aria-hidden="true"></div>
         <div class="kc-node"><span>Intermediate CA</span><small>constrained issuing authority</small></div>
         <div class="kc-link" aria-hidden="true"></div>
@@ -193,24 +195,25 @@
 
     <!-- OSIRIS -->
     <section class="module module-flip module-osiris section-wrap" id="osiris-recovery" aria-labelledby="osiris-recovery-title">
-      <div class="signals osiris-panel reveal" role="img" aria-label="Planned recovery set: PostgreSQL backup, separate key custody, audit verification and isolated restore">
+      <div class="signals osiris-panel reveal" role="img" aria-label="OSIRIS recovery set: encrypted PostgreSQL backup, separate key custody, integrity checks and isolated restore">
         <p class="panel-label">OSIRIS · Recovery set</p>
-        <div class="sig-row"><span class="sig-name">PostgreSQL</span><span class="sig-type">Encrypted backup · PITR</span></div>
+        <div class="sig-row"><span class="sig-name">PostgreSQL</span><span class="sig-type">Encrypted backup</span></div>
         <div class="sig-row"><span class="sig-name">Root keys</span><span class="sig-type">Separate recovery copies</span></div>
         <div class="sig-row"><span class="sig-name">Audit keys</span><span class="sig-type">Integrity verification</span></div>
-        <div class="sig-row"><span class="sig-name">Restore</span><span class="sig-type">Isolated verification</span></div>
-        <p class="panel-foot">Recovery automation is planned. Follow the current operator recovery guide.</p>
+        <div class="sig-row"><span class="sig-name">Restore</span><span class="sig-type">Exercise and offline CLI</span></div>
+        <p class="panel-foot">Backup files use AES-256-GCM; key bytes remain separately protected.</p>
       </div>
       <div class="module-copy reveal">
-        <p class="module-tag tag-osiris">OSIRIS · Backup and recovery · In design</p>
+        <p class="module-tag tag-osiris">OSIRIS · Observability, Backup &amp; Disaster Recovery</p>
         <h2 class="split" id="osiris-recovery-title"><span class="ln2"><em>Recover with proof.</em></span><span class="ln2"><span>Restore with confidence.</span></span></h2>
-        <p>OSIRIS is planned to coordinate backup, disaster recovery, restoration and key recovery. A backup is only useful after Rivergate verifies the database and required key hierarchy together in an isolated restore.</p>
+        <p>OSIRIS monitors Rivergate itself and manages encrypted recovery points. It checks backup integrity, records required key versions and supports isolated restore exercises and an offline restore workflow.</p>
         <ul class="ticks ticks-osiris">
-          <li><b>Backup and disaster recovery</b> Track protected database backups and recovery material.</li>
-          <li><b>Key recovery</b> Preserve required root-key versions through a separate custody path.</li>
-          <li><b>Restoration</b> Verify restored data, keys and audit integrity before serving traffic.</li>
-          <li><b>Health dashboards and alerts</b> Show backup freshness and restore exercise status.</li>
+          <li><b>Encrypted recovery points</b> PostgreSQL state, encrypted secrets, key metadata, HORUS data and sanitized configuration.</li>
+          <li><b>Integrity and restore</b> Authenticated manifests, archive verification, isolated restore checks and offline recovery CLI.</li>
+          <li><b>Independent key custody</b> Root and audit signing keys stay outside the backup; required versions are recorded for recovery.</li>
+          <li><b>Health dashboard</b> Live platform signals, stale-backup warnings, job failures and restore results.</li>
         </ul>
+        <p><a href="https://docs.rivergate.dev/recovery.html">Read the OSIRIS recovery guide →</a></p>
       </div>
     </section>
 
@@ -259,7 +262,7 @@ spec:
   <div class="rg-footer-inner">
     <div class="rg-foot-brand">
       <a class="brand" href="index.html" aria-label="Rivergate home"><img class="logo-dark" src="rivergate-lockup.svg" alt="Rivergate" width="112" height="47" /><img class="logo-light" src="rivergate-lockup-light.svg" alt="" width="112" height="47" /></a>
-      <p>Open-source security for your infrastructure. ANUBIS and OSIRIS observability are implemented; HORUS and OSIRIS recovery are in design.</p>
+      <p>Open-source security for your infrastructure: ANUBIS Secrets Management &amp; KMS, HORUS PKI &amp; Certificate Management, and OSIRIS Observability, Backup &amp; Disaster Recovery.</p>
       <a class="rg-foot-cta" href="https://docs.rivergate.dev/quickstart.html">Run it locally <span aria-hidden="true">→</span></a>
     </div>
     <nav class="rg-foot-cols" aria-label="Footer">
