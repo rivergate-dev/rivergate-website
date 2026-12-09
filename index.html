@@ -111,15 +111,16 @@
       <div class="module-copy reveal">
         <p class="module-tag tag-anubis">ANUBIS · Secrets Management &amp; KMS</p>
         <h2 class="split" id="anubis-title"><span class="ln2"><em>Encrypt every value.</em></span><span class="ln2"><span class="acc">Gate every read.</span></span></h2>
-        <p>ANUBIS manages secrets and cryptographic keys. Values are encrypted before storage and decrypted only after an authorized read is audited.</p>
+        <p>ANUBIS manages secrets and cryptographic keys. Values are encrypted before storage and decrypted only after an authorized read is audited, with classical, post-quantum and hybrid envelope modes.</p>
         <ul class="ticks">
-          <li><b>Envelope encryption</b> AES-256-GCM with a per-tenant key hierarchy.</li>
+          <li><b>Agile envelope encryption</b> AES-256-GCM with classical, ML-KEM-768 and hybrid DEK-wrapping modes.</li>
           <li><b>Immutable versions</b> Every change is a new version; rollback adds one.</li>
           <li><b>Default-deny access</b> Scoped roles and policies, enforced server-side.</li>
           <li><b>Tamper-evident audit</b> Hash-chained records with signed checkpoints.</li>
           <li><b>Key and secret rotation</b> Resumable key rewrapping and scheduled replacement requests.</li>
           <li><b>Dynamic credentials</b> Short-lived PostgreSQL and Redis credentials.</li>
           <li><b>External root KMS</b> Native AWS KMS, Google Cloud KMS and Azure Key Vault adapters.</li>
+          <li><b>Versioned cryptography</b> Algorithm metadata per envelope; rotation preserves each version's mode.</li>
           <li><b>Workload identity</b> Kubernetes identities receive only policy-authorized secret access.</li>
         </ul>
       </div>

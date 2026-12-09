@@ -63,9 +63,9 @@
 
 <h2 id="encryption-and-keys">Encryption and keys</h2>
 <ul>
-<li>AES-256-GCM envelope encryption with a fresh data key per version and associated data binding each value to its organization, project, environment, secret and version.</li>
+<li>AES-256-GCM envelope encryption with a fresh data key per version and associated data binding each value to its organization, project, environment, secret and version. Versioned envelopes support classical, ML-KEM-768 post-quantum and hybrid wrapping modes; new writes default to hybrid.</li>
 <li>The root key lives outside PostgreSQL and Redis; only wrapped keys are stored.</li>
-<li>Rivergate uses vetted standard-library cryptography and implements no primitives of its own. It makes no claim of FIPS validation or quantum safety.</li>
+<li>ML-KEM uses Go's standard-library implementation. The hybrid key combiner has not received independent cryptographic review. Rivergate makes no claim of FIPS validation or that the whole product is quantum safe.</li>
 </ul>
 <p>See <a href="keys.html">Keys and encryption</a>.</p>
 

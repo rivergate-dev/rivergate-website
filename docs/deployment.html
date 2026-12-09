@@ -94,6 +94,7 @@ helm template rivergate charts/rivergate --namespace rivergate</code></pre>
 <tr><td><code>METRICS_ADDR</code> · <code>WORKER_METRICS_ADDR</code></td><td>Private Prometheus listeners for the API and worker.</td></tr>
 <tr><td><code>LOG_LEVEL</code> · <code>LOG_FORMAT</code></td><td>Structured logging (<code>json</code> by default).</td></tr>
 <tr><td><code>ROOT_KEY_DIR</code></td><td>Directory of versioned root-key files. Required by API and worker.</td></tr>
+<tr><td><code>ANUBIS_CRYPTO_MODE</code></td><td>Secret envelope mode: <code>classical</code>, <code>post-quantum</code> or <code>hybrid</code> (default). Applies to new secret versions; stored versions retain their recorded mode.</td></tr>
 <tr><td><code>AUDIT_SIGNING_KEY_FILE</code></td><td>Ed25519 signing key for the worker.</td></tr>
 <tr><td><code>AUDIT_CHECKPOINT_INTERVAL</code></td><td>Checkpoint cadence as a Go duration. Default <code>5m</code>.</td></tr>
 <tr><td><code>DATABASE_HOST</code> · <code>DATABASE_PORT</code> · <code>DATABASE_NAME</code> · <code>DATABASE_USER</code></td><td>PostgreSQL connection.</td></tr>

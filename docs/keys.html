@@ -87,7 +87,7 @@
 <ul>
 <li><strong>Memory handling.</strong> Plaintext lives in process memory only as long as needed and is never placed in shared caches. Go’s garbage collector means reliable zeroization cannot be promised; this is best effort.</li>
 <li><strong>Algorithms.</strong> Rivergate uses Go’s standard <code>crypto/aes</code> and <code>crypto/cipher</code>. It does not implement primitives itself.</li>
-<li><strong>Post-quantum.</strong> Secret values use AES-256-GCM. Rivergate does not claim to be quantum-safe, and does not claim FIPS validation.</li>
+<li><strong>Post-quantum modes.</strong> Configure <code>ANUBIS_CRYPTO_MODE</code> as <code>classical</code>, <code>post-quantum</code> or <code>hybrid</code> (default). Every mode uses AES-256-GCM for secret data. Post-quantum mode derives the DEK wrapping key from an ML-KEM-768 shared secret; hybrid mode combines that secret with the project key through HKDF-SHA-256. PostgreSQL stores only the public KEM ciphertext and the project-key-wrapped KEM seed. Since the seed uses the project-key custody boundary, these modes do not protect against compromise of the full key hierarchy. Format-v1 envelopes remain readable. The hybrid combiner needs independent cryptographic review; Rivergate does not claim FIPS validation or that the whole product is quantum safe.</li>
 <li><strong>Rotation.</strong> Keys at every level can be rotated and rewrapped without making existing secrets unreadable. See <a href="rotation.html">Rotation and credentials</a>.</li>
 </ul>
 
